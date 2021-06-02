@@ -1,5 +1,9 @@
 # Erstelle aus einem Array ein Array aus 2er-Arrays
 
+## Themen
+
+* `reduce`
+
 ## Aufgabe
 
 ```swift
