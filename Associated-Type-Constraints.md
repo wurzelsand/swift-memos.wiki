@@ -99,7 +99,7 @@ func makeWrapper() -> some Wrapper {
 }
 ```
 
-* `some Wrapper` bedeutet: Die Funktion kann nur eine bestimmte Art von `Wrapper` zurückgeben. So etwas wird z. B. verhindert:
+* `some Wrapper` bedeutet: Die Funktion kann nur **eine** bestimmte Art von `Wrapper` zurückgeben. So etwas wird z. B. verhindert:
 
 ```swift
 // Function declares an opaque return type, but the return statements
