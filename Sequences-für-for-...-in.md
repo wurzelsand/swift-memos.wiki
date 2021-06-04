@@ -1,5 +1,10 @@
 # Sequences für for ... in
 
+## Themen
+
+* Protocol `Sequence` und `IteratorProtocol`
+* `subscript`
+
 ## Aufgabe
 
 Ich hätte gerne eine `Colors`-Struktur, die sich wie ein Array verhält:
