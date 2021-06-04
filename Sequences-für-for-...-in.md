@@ -2,7 +2,7 @@
 
 ## Aufgabe
 
-Ich hätte gerne eine `Colors`-Struktur, die wie sich wie ein Array verhält:
+Ich hätte gerne eine `Colors`-Struktur, die sich wie ein Array verhält:
 
 ```swift
 var colors = Colors()
