@@ -43,7 +43,7 @@ Bei der zweiten `equal`-Funktion mit `Container`-Parametern ist zwar der Typ von
 
 Daher:
 
-```
+```swift
 protocol Container 
     associatedtype Element: Equatable
     var element: Element { get }
