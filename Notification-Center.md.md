@@ -1,6 +1,6 @@
 # Notification Center
 
-## Aufgabe
+## Aufgabe 1
 
 Füge dem *NotificationCenter* einen *Observer* einer *Notification* namens *MyNotification* hinzu. Dieser *Observer* soll mit der Ausgabe einer Bildschirmnachricht (`print("Notification received!")`) auf ein *Posting* reagieren.
 
@@ -27,3 +27,35 @@ Ausgabe:
 ```
 Notification received!
 ```
+
+## Aufgabe 2
+
+Ändere die Ausführung aus Aufgabe 1 so um, dass ein *Publisher* für *NotificationCenter* entsteht, der `myNotification` posten kann. Der *Publisher* soll außerdem ein *Sink* erzeugen, welches auf das *Posting* einer *Notification* mit einer Bildschirmnachricht reagiert. Das *Sink* soll als *Subscription* (`AnyCancellable`) gespeichert werden.
+
+## Ausführung
+
+```swift
+import Foundation
+
+let myNotification = Notification.Name("MyNotification")
+let notificationCenter = NotificationCenter.default
+
+let publisher = notificationCenter.publisher(for: myNotification, object: nil)
+
+let subscription = publisher.sink { notification in
+    print("\(notification.name.rawValue) received.")
+}
+
+notificationCenter.post(name: myNotification, object: nil)
+subscription.cancel()
+```
+
+Ausgabe:
+
+```
+MyNotification received.
+```
+
+## Anmerkungen
+
+* `subscription.cancel()` wird auch automatisch aufgerufen, wenn `subscription` frei gegeben (*deallocate*) wird.
