@@ -59,3 +59,47 @@ MyNotification received.
 ## Anmerkungen
 
 * `subscription.cancel()` wird auch automatisch aufgerufen, wenn `subscription` freigegeben (*deallocate*) wird.
+
+## Aufgabe 3
+
+Wir wollen `NotificationCenter` durch eine eigene Klasse ersetzen, die über `didSet` eine empfangene Nachricht ausgibt:
+
+```swift
+class MyNotificationCenter {
+    var notification = "" {
+        didSet {
+            print(notification)
+        }
+    }
+}
+```
+
+## Ausführung
+
+```swift
+import Foundation
+
+class MyNotificationCenter {
+    var notification = "" {
+        didSet {
+            print(notification)
+        }
+    }
+}
+
+let notificationCenter = MyNotificationCenter()
+
+let publisher = ["MyNotification"].publisher
+
+let cancellable = publisher.assign(to: \.notification, on: notificationCenter)
+```
+
+Ausgabe:
+
+```
+MyNotification
+```
+
+## Aufgabe 4:
+
+
