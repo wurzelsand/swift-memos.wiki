@@ -62,7 +62,7 @@ MyNotification received.
 
 ## Aufgabe 3
 
-Wir wollen `NotificationCenter` durch eine eigene Klasse ersetzen, die über `didSet` eine empfangene Nachricht ausgibt:
+Ich will `NotificationCenter` durch eine eigene Klasse ersetzen, die über `didSet` eine empfangene Nachricht ausgibt:
 
 ```swift
 class MyNotificationCenter {
@@ -80,7 +80,7 @@ class MyNotificationCenter {
 import Foundation
 
 class MyNotificationCenter {
-    var notification = "" {
+    var notification = "default" {
         didSet {
             print(notification)
         }
@@ -102,4 +102,32 @@ MyNotification
 
 ## Aufgabe 4:
 
+Ändere die Variable `notification` so um, dass sie mit Hilfe von `assign` und der Schreibweise `$notification` zu einem *Publisher* wird.
 
+## Ausführung
+
+```swift
+import Foundation
+
+class MyNotificationCenter {
+    @Published var notification = "default"
+}
+
+let notificationCenter = MyNotificationCenter()
+
+let publisher = ["MyNotification"].publisher
+publisher.assign(to: &notificationCenter.$notification)
+
+let cancellable = notificationCenter.$notification
+    .sink {
+        print($0)
+    }
+```
+
+Ausgabe:
+
+```
+MyNotification
+```
+
+Ich habe nun zwei *Publisher*: Zum einen die Variable `publisher` die die Elemente des Arrays ("MyNotification") veröffentlicht und zum anderen `notificationCenter.$notification` der mit diesen Elementen gefüttert wird und sie erneut veröffentlicht. Eine *Subscription* vom Typ `AnyCancellable` fängt die Elemente mit einer Art Trichter (`sink`) ein und gibt sie auf dem Bildschirm aus.
