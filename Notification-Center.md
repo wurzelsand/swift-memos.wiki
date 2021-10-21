@@ -130,4 +130,4 @@ Ausgabe:
 MyNotification
 ```
 
-Ich habe nun zwei *Publisher*: Zum einen die Variable `publisher` die die Elemente des Arrays ("MyNotification") veröffentlicht und zum anderen `notificationCenter.$notification` der mit diesen Elementen gefüttert wird und sie erneut veröffentlicht. Eine *Subscription* vom Typ `AnyCancellable` fängt die Elemente mit einer Art Trichter (`sink`) ein und gibt sie auf dem Bildschirm aus.
+Ich habe nun zwei *Publisher*: Zum einen die Variable `publisher` die die Elemente des Arrays ("MyNotification") veröffentlicht und zum anderen `notificationCenter.$notification` der mit den Elementen von `publisher` gefüttert wird und diese erneut veröffentlicht. Eine *Subscription* vom Typ `AnyCancellable` fängt die Elemente mit einer Art Trichter (`sink`) ein und gibt sie auf dem Bildschirm aus.
