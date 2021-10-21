@@ -58,4 +58,4 @@ MyNotification received.
 
 ## Anmerkungen
 
-* `subscription.cancel()` wird auch automatisch aufgerufen, wenn `subscription` frei gegeben (*deallocate*) wird.
+* `subscription.cancel()` wird auch automatisch aufgerufen, wenn `subscription` freigegeben (*deallocate*) wird.
