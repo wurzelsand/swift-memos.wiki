@@ -66,7 +66,7 @@ Ich will `NotificationCenter` durch eine eigene Klasse ersetzen, die über `didS
 
 ```swift
 class MyNotificationCenter {
-    var notification = "" {
+    var notification = "default" {
         didSet {
             print(notification)
         }
