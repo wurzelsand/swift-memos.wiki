@@ -100,7 +100,7 @@ Ausgabe:
 MyNotification
 ```
 
-## Aufgabe 4: Publish, assign und weiterleiten
+## Aufgabe 4: Publish, assign und erneut veröffentlichen
 
 Ändere die Variable `notification` so um, dass sie mit Hilfe von `assign` und der Schreibweise `$notification` zu einem *Publisher* wird.
 
