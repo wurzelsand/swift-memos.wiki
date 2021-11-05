@@ -103,3 +103,33 @@ extension Colors: Sequence {
     }
 }
 ```
+
+* Wenn ich wirklich nur Arrays erlauben möchte:
+
+```swift
+    struct ColorsIterator<T>: IteratorProtocol {
+        
+        let values: [T]
+        var index = 0
+
+        init(values: [T]) {
+            self.values = values
+        }
+
+        mutating func next() -> T? {
+            if index >= values.count {
+                return nil
+            }
+            defer {
+                index += 1
+            }
+            return values[index]
+        }
+    }
+
+    extension Colors: Sequence {
+        func makeIterator() -> ColorsIterator<String> {
+            ColorsIterator(values: self.values)
+        }
+    }
+    ```
