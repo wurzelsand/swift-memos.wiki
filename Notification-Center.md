@@ -1,6 +1,6 @@
 # Notification Center
 
-## Aufgabe 1
+## Aufgabe 1: Observer
 
 Füge dem *NotificationCenter* einen *Observer* einer *Notification* namens *MyNotification* hinzu. Dieser *Observer* soll mit der Ausgabe einer Bildschirmnachricht (`print("Notification received!")`) auf ein *Posting* reagieren.
 
@@ -28,7 +28,7 @@ Ausgabe:
 Notification received!
 ```
 
-## Aufgabe 2
+## Aufgabe 2: Publisher und Subscription
 
 Ändere die Ausführung aus Aufgabe 1 so um, dass ein *Publisher* für *NotificationCenter* entsteht, der `myNotification` posten kann. Der *Publisher* soll außerdem ein *Sink* erzeugen, welches auf das *Posting* einer *Notification* mit einer Bildschirmnachricht reagiert. Das *Sink* soll als *Subscription* (`AnyCancellable`) gespeichert werden.
 
@@ -60,7 +60,7 @@ MyNotification received.
 
 * `subscription.cancel()` wird auch automatisch aufgerufen, wenn `subscription` freigegeben (*deallocate*) wird.
 
-## Aufgabe 3
+## Aufgabe 3: Publisher und assign
 
 Ich will `NotificationCenter` durch eine eigene Klasse ersetzen, die über `didSet` eine empfangene Nachricht ausgibt:
 
@@ -100,7 +100,7 @@ Ausgabe:
 MyNotification
 ```
 
-## Aufgabe 4:
+## Aufgabe 4: Publish, assign und weiterleiten
 
 Ändere die Variable `notification` so um, dass sie mit Hilfe von `assign` und der Schreibweise `$notification` zu einem *Publisher* wird.
 
@@ -130,4 +130,4 @@ Ausgabe:
 MyNotification
 ```
 
-Ich habe nun zwei *Publisher*: Zum einen die Variable `publisher` die die Elemente des Arrays ("MyNotification") veröffentlicht und zum anderen `notificationCenter.$notification` der mit den Elementen von `publisher` gefüttert wird und diese erneut veröffentlicht. Eine *Subscription* vom Typ `AnyCancellable` fängt die Elemente mit einer Art Trichter (`sink`) ein und gibt sie auf dem Bildschirm aus.
+Ich habe nun zwei *Publisher*: Zum einen die Variable `publisher` die die Elemente des Arrays ("MyNotification") veröffentlicht und zum anderen `notificationCenter.$notification` der mit den Elementen von `publisher` gefüllt wird und diese erneut veröffentlicht. Eine *Subscription* vom Typ `AnyCancellable` fängt die Elemente mit einer Art Trichter (`sink`) ein und gibt sie auf dem Bildschirm aus.
