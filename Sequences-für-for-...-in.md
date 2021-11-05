@@ -133,3 +133,5 @@ extension Colors: Sequence {
         }
     }
     ```
+
+    Beachte, dass `makeIterator` nicht `ColorsIterator<[String]>` sondern `ColorsIterator<String>` zurückgibt.
