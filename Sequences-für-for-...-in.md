@@ -71,3 +71,35 @@ extension Colors: Sequence {
     }
 }
 ```
+
+Wenn ich selber einen generischen `IndexingIterator` erstellen möchte:
+
+```swift
+struct ColorsIterator<Elements>: IteratorProtocol where Elements: Collection {
+    typealias Element = Elements.Element
+
+    let values: Elements
+    var index: Elements.Index
+
+    init(values: Elements) {
+        self.values = values
+        self.index = values.startIndex
+    }
+
+    mutating func next() -> Element? {
+        if index == values.endIndex {
+            return nil
+        }
+        defer {
+            index = values.index(after: index)
+        }
+        return values[index]
+    }
+}
+
+extension Colors: Sequence {
+    func makeIterator() -> ColorsIterator<[String]> {
+        ColorsIterator(values: self.values)
+    }
+}
+```
