@@ -33,12 +33,12 @@ class StringSubscriber: Subscriber {
     
     func receive(subscription: Subscription) {
         print("Subscription received")
-        subscription.request(.max(1))
+        subscription.request(.max(1)) // #1
     }
     
     func receive(_ input: String) -> Subscribers.Demand {
         print("Value received:", input)
-        return .max(1)
+        return .max(1) // #2
     }
     
     func receive(completion: Subscribers.Completion<Never>) {
@@ -64,6 +64,6 @@ Completed
 
 ## Anmerkungen
 
-* `subscription.request(.max(1))` bedeutet, dass zunächst höchstens ein Wert empfangen werden kann.
+1. `subscription.request(.max(1))` bedeutet, dass zunächst höchstens ein Wert empfangen werden kann.
 
-* `return .max(1)` bedeutet, dass jedesmal bei seinem Aufruf höchstens ein weiterer Wert empfangen werden kann.
+2. `return .max(1)` bedeutet, dass jedesmal bei seinem Aufruf höchstens ein weiterer Wert empfangen werden kann.
