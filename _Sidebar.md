@@ -4,3 +4,4 @@
 * [Associated Type Constraints](Associated-Type-Constraints)
 * [Sequences für for ... in](Sequences-für-for-...-in)
 * [Notification Center](Notification-Center)
+* [Eigene Subscriber](Eigene-Subscriber)
