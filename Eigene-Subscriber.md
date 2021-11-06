@@ -2,7 +2,7 @@
 
 ## Themen
 
-* Implementiere `Subscriber`
+* `Subscriber` implementieren
 
 * Array als Publisher
 
