@@ -64,6 +64,6 @@ Completed
 
 ## Anmerkungen
 
-1. `subscription.request(.max(1))` bedeutet, dass zunächst höchstens ein Wert empfangen werden kann.
+1. `subscription.request(.max(1))` bedeutet, dass zunächst höchstens ein Wert angefordert wird.
 
 2. `return .max(1)` bedeutet, dass jedesmal bei seinem Aufruf höchstens ein weiterer Wert empfangen werden kann.
