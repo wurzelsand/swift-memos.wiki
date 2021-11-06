@@ -14,7 +14,7 @@ let subscriber = StringSubscriber()
 publisher.subscribe(subscriber)
 ```
 
-Implementiere `StringSubscriber` so, dass das Programm folgendes ausgibt:
+Implementiere `StringSubscriber` so, dass das Programm Folgendes ausgibt:
 
 * Benachrichtigung, wenn ein Publisher eine Subscription angefordert hat.
 
