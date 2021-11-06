@@ -61,3 +61,9 @@ Value received: C
 Value received: D
 Completed
 ```
+
+## Anmerkungen
+
+* `subscription.request(.max(1))` bedeutet, dass zunächst höchstens ein Wert empfangen werden kann.
+
+* `return .max(1)` bedeutet, dass jedesmal bei seinem Aufruf höchstens ein weiterer Wert empfangen werden kann.
