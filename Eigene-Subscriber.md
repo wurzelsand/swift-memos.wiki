@@ -18,7 +18,7 @@ Implementiere `StringSubscriber` so, dass das Programm folgendes ausgibt:
 
 * Benachrichtigung, wenn ein Publisher eine Subscription angefordert hat.
 
-* Den Inhalt eines übertragenen Strings ("A", "B", ...).
+* Benachrichtigung und Inhalt wenn ein String empfangen wird ("A", "B", ...).
 
 * Benachrichtigung, nachdem ein Publisher seinen letzten Wert übertragen hat.
 
@@ -32,12 +32,12 @@ class StringSubscriber: Subscriber {
     typealias Failure = Never
     
     func receive(subscription: Subscription) {
-        print("Received Subscription")
+        print("Subscription received")
         subscription.request(.max(1))
     }
     
     func receive(_ input: String) -> Subscribers.Demand {
-        print("Received value:", input)
+        print("Value received:", input)
         return .max(1)
     }
     
@@ -49,4 +49,15 @@ class StringSubscriber: Subscriber {
 let publisher = ["A", "B", "C", "D"].publisher
 let subscriber = StringSubscriber()
 publisher.subscribe(subscriber)
+```
+
+Ausgabe:
+
+```
+Subscription received
+Value received: A
+Value received: B
+Value received: C
+Value received: D
+Completed
 ```
