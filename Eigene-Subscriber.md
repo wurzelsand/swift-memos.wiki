@@ -1,5 +1,11 @@
 # Eigene Subscriber
 
+## Themen
+
+* Implementiere `Subscriber`
+
+* Array als Publisher
+
 ## Aufgabe:
 
 ```swift
