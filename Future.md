@@ -1,0 +1,47 @@
+# Future
+
+## Themen
+
+* `Future`
+* Subscriptions speichern
+
+## Aufgabe
+
+Erzeuge einen Publisher `future` der nach einer Sekunde Verzögerung den String "Hello World" veröffentlicht. Trage zwei Subscriber für `future` ein.
+
+## Ausführung
+
+```swift
+let future = Future<String, Never> { promise in
+    print("Start closure")
+    DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
+        promise(.success("Hello World"))
+    }
+}
+var subscriptions = [AnyCancellable]()
+future
+    .sink(receiveCompletion: { print("completion:", $0) }, receiveValue: { print($0) })
+    .store(in: &subscriptions)
+future
+    .sink { print("Second:", $0) }
+    .store(in: &subscriptions)
+print("Go")
+RunLoop.main.run(until: Date(timeIntervalSinceNow: 2))
+```
+
+Ausgabe:
+
+```
+Start closure
+Go
+Second: Hello World
+Hello World
+completion: finished
+Program ended with exit code: 0
+```
+
+## Anmerkung
+
+* Das *Closure* von `future` wird sofort nach seiner Deklaration gestartet, nicht erst wenn sich ein *Subscriber* als Abonnent einschreibt.
+
+* Ich speichere die Abonnements in einem Array aus `AnyCancellable`.
