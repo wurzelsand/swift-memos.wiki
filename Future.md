@@ -12,6 +12,9 @@ Erzeuge einen Publisher `future` der nach einer Sekunde Verzögerung den String 
 ## Ausführung
 
 ```swift
+import Foundation
+import Combine
+
 let future = Future<String, Never> { promise in
     print("Start closure")
     DispatchQueue.global().asyncAfter(deadline: .now() + 1) {
