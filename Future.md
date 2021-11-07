@@ -42,6 +42,6 @@ Program ended with exit code: 0
 
 ## Anmerkung
 
-* Das *Closure* von `future` wird sofort nach seiner Deklaration gestartet, nicht erst wenn sich ein *Subscriber* als Abonnent einschreibt.
+* Sobald `future` deklariert wird, wird sein *Closure* gestartet, nicht erst wenn sich ein *Subscriber* als Abonnent einschreibt.
 
 * Ich speichere die Abonnements in einem Array aus `AnyCancellable`.
