@@ -22,8 +22,8 @@ enum MyError: Error {
 var subscriptions = Set<AnyCancellable>()
 let subject = PassthroughSubject<String, MyError>()
 subject
-    .sink(receiveCompletion: { print("Sink completion:", $0)},
-          receiveValue: { print("Sink received:", $0)})
+    .sink(receiveCompletion: { print("Completion:", $0)},
+          receiveValue: { print("Received:", $0)})
     .store(in: &subscriptions)
 
 subject.send("Hello")
@@ -34,9 +34,9 @@ subject.send(completion: .failure(.myFailure))
 Ausgabe:
 
 ```
-Sink received: Hello
-Sink received: World
-Sink completion: failure(Xxxxx.MyError.myFailure)
+Received: Hello
+Received: World
+Completion: failure(Xxxxx.MyError.myFailure)
 Program ended with exit code: 0
 ```
 
@@ -56,8 +56,8 @@ enum MyError: Error {
 var subscriptions = Set<AnyCancellable>()
 let subject = CurrentValueSubject<String, MyError>("")
 subject
-    .sink(receiveCompletion: { print("Sink completion:", $0)},
-          receiveValue: { print("Sink received:", $0)})
+    .sink(receiveCompletion: { print("Completion:", $0)},
+          receiveValue: { print("Received:", $0)})
     .store(in: &subscriptions)
 
 subject.send("Hello")
@@ -69,11 +69,11 @@ subject.send(completion: .failure(.myFailure))
 Ausgabe:
 
 ```
-Sink received: 
-Sink received: Hello
-Sink received: World
+Received: 
+Received: Hello
+Received: World
 World
-Sink completion: failure(Xxxxx.MyError.myFailure)
+Completion: failure(Xxxxx.MyError.myFailure)
 Program ended with exit code: 0
 ```
 
