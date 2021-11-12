@@ -34,6 +34,6 @@ Ausgabe:
 ```
 Sink received: Hello
 Sink received: World
-Sink completion: failure(Combine_Terminal_Playing.MyError.myFailure)
+Sink completion: failure(Xxxxx.MyError.myFailure)
 Program ended with exit code: 0
 ```
