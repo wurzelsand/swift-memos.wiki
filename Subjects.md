@@ -80,3 +80,33 @@ Program ended with exit code: 0
 ## Anmerkungen
 
 * Anstatt einen Wert zu senden, kann man den Wert eines *CurrentValueSubjects* direkt ändern: `subject.value = "Hello"`.
+
+## Aufgabe 3: Type erasure
+
+Ändere die Ausführung von Aufgabe 1 so um, dass nicht mehr das *Subject* seine Nachrichten überwacht, sondern ein *Publisher* vom Typ *AnyPublisher*.
+
+## Ausführung
+
+```swift
+import Combine
+
+enum MyError: Error {
+    case myFailure
+}
+
+var subscriptions = Set<AnyCancellable>()
+let subject = PassthroughSubject<String, MyError>()
+let publisher = subject.eraseToAnyPublisher()
+publisher
+    .sink(receiveCompletion: { print("Completion:", $0)},
+          receiveValue: { print("Received:", $0)})
+    .store(in: &subscriptions)
+
+subject.send("Hello")
+subject.send("World")
+subject.send(completion: .failure(.myFailure))
+```
+
+## Anmerkungen
+
+* `publisher` kann nun nur noch *Subscriptions* vergeben, selbst aber keine Nachrichten über `send` verschicken.
