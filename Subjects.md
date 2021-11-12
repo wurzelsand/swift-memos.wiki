@@ -2,7 +2,7 @@
 
 ## Aufgabe
 
-Erstelle ein `PassthroughSubject` und reagiere auf das Senden von Strings in einer *Subscription*. Verschicke die Strings "Hello" und "World" über das `PassthroughSubject` und beende die *Subscription* mit dem Senden eines Fehlers vom Typ `MyError`:
+Erstelle ein `PassthroughSubject`, verschicke darüber die Strings "Hello" und "World" und sammle sie über eine *Subscription*. Beende die *Subscription* mit dem Senden eines Fehlers vom Typ `MyError`:
 
 ```swift
 enum MyError: Error {
