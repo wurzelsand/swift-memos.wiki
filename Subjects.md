@@ -73,10 +73,10 @@ Sink received:
 Sink received: Hello
 Sink received: World
 World
-Sink completion: failure(Combine_Terminal_Playing.MyError.myFailure)
+Sink completion: failure(Xxxxx.MyError.myFailure)
 Program ended with exit code: 0
 ```
 
 ## Anmerkungen
 
-* Anstatt einen Wert zu senden, kann man den Wert des *Subjects* direkt ändern: `subject.value = "Hello"`.
+* Anstatt einen Wert zu senden, kann man den Wert eines *CurrentValueSubjects* direkt ändern: `subject.value = "Hello"`.
