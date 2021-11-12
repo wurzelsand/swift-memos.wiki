@@ -19,10 +19,12 @@ enum MyError: Error {
     case myFailure
 }
 
+var subscriptions = Set<AnyCancellable>()
 let subject = PassthroughSubject<String, MyError>()
-let subscription = subject
+subject
     .sink(receiveCompletion: { print("Sink completion:", $0)},
           receiveValue: { print("Sink received:", $0)})
+    .store(in: &subscriptions)
 
 subject.send("Hello")
 subject.send("World")
