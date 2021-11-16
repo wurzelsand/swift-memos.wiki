@@ -6,3 +6,4 @@
 * [Notification Center](Notification-Center)
 * [Eigene Subscriber](Eigene-Subscriber)
 * [Future](Future)
+* [Publisher umwandeln mit Operatoren](Publisher-umwandeln-mit-Operatoren)
