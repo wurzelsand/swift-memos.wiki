@@ -34,4 +34,4 @@ Program ended with exit code: 0
 
 ## Anmerkungen
 
-* Mit `collect(3)` werden immer nur maximal 3 Werte zwischengespeichert.
+* Mit `collect(3)` würden immer nur maximal 3 Werte zwischengespeichert und dementsprechend mehrere Arrays aus maximal 3 Werten verschickt.
