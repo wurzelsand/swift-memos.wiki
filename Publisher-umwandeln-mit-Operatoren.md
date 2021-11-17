@@ -35,3 +35,62 @@ Program ended with exit code: 0
 ## Anmerkungen
 
 * Mit `collect(3)` würden immer nur maximal 3 Werte zwischengespeichert und dementsprechend mehrere Arrays aus maximal 3 Werten verschickt.
+
+## Aufgabe 2: `map`
+
+Gegeben sei ein *Publisher* von Strings:
+
+```swift
+["hello", "world"].publisher
+```
+
+Wandel den gegebenen *Publisher* in einen *Publisher* um, der alle Buchstaben in Großbuchstaben umwandelt.
+
+### Ausführung
+
+```swift
+var subscriptions = Set<AnyCancellable>()
+
+func uppercased(of string: String) -> String {
+    string.uppercased()
+}
+
+["hello", "world"].publisher
+    .map(uppercased(of:))
+    .sink {
+        print("value:", $0)
+    }
+    .store(in: &subscriptions)
+    
+}
+```
+
+## Aufgabe 3: `flatMap`
+
+Gegeben sei ein *Publisher* von Strings:
+
+```swift
+["hello", "world"].publisher
+```
+
+Wandel den gegebenen *Publisher* in mehrere *Publisher* um, die Buchstaben in Großbuchstaben umwandeln.
+
+### Ausführung
+
+```swift
+var subscriptions = Set<AnyCancellable>()
+
+func uppercased(of string: String) -> String {
+    string.uppercased()
+}
+
+["hello", "world"].publisher
+    .map(uppercased(of:))
+    .sink {
+        print("value:", $0)
+    }
+    .store(in: &subscriptions)
+    
+}
+```
+
