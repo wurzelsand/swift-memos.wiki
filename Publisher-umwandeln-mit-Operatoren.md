@@ -113,4 +113,56 @@ value: WORLD
 
 `map` erzeugt **einen** *Publisher* der die einzelnen Elemente des Datenstroms umwandelt. `flatMap` erzeugt aus den einzelnen Elementen des Datenstroms **mehrere** *Publisher*.
 
+## Aufgabe 4: `TryMap`
+
+Wir erweitern String um eine Methode `isCapitalized` die einen `StringError` auslösen kann:
+
+```swift
+enum StringError: Error {
+    case empty
+}
+
+extension String {
+    func isCapitalized() throws -> Bool {
+        guard let first = first else { throw StringError.empty }
+        return first.isUppercase
+    }
+}
+```
+
+Ein `Just`-*Publisher* für Strings soll von einem *Sink* abonniert werden, der ausgibt, ob der String groß geschrieben wurde. Wenn ein `StringError` ausgelöst wurde, soll er im *Completion*-Block angezeigt werden.
+
+### Ausführung
+
+```swift
+enum StringError: Error {
+    case empty
+}
+
+extension String {
+    func isCapitalized() throws -> Bool {
+        guard let first = first else { throw StringError.empty }
+        return first.isUppercase
+    }
+}
+
+Just("")
+    .tryMap {
+        try $0.isCapitalized()
+    }
+    .sink(receiveCompletion: { completion in
+        if case let .failure(error) = completion {
+            if case StringError.empty = error {
+                print("String is empty")
+            }
+        }
+    }, receiveValue: { print("capitalized:", $0) })
+    .store(in: &subscriptions)
+```
+
+Ausgabe:
+
+```
+String is empty
+```
 
