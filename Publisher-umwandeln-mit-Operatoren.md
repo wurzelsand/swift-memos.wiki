@@ -146,6 +146,8 @@ extension String {
     }
 }
 
+var subscriptions = Set<AnyCancellable>()
+
 Just("")
     .tryMap {
         try $0.isCapitalized()
@@ -164,5 +166,39 @@ Ausgabe:
 
 ```
 String is empty
+```
+
+## Aufgabe 5: `Scan`
+
+Gegeben sei ein *Publisher*:
+
+```swift
+["H", "e", "l", "l", "o"].publisher
+```
+
+Ausgegeben werden soll:
+
+```
+H
+He
+Hel
+Hell
+Hello
+```
+
+### Ausführung
+
+```swift
+var subscriptions = Set<AnyCancellable>()
+
+["H", "e", "l", "l", "o"].publisher
+    .map { String($0) }
+    .scan("") { stored, new in
+        stored + new
+    }
+    .sink {
+        print($0)
+    }
+    .store(in: &subscriptions)
 ```
 
