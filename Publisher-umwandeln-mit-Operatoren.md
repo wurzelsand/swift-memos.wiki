@@ -87,17 +87,18 @@ Wandel den gegebenen *Publisher* in mehrere *Publisher* um, die Buchstaben in Gr
 ```swift
 var subscriptions = Set<AnyCancellable>()
 
-func uppercased(of string: String) -> String {
-    string.uppercased()
+func uppercased(of string: String) -> AnyPublisher<String, Never> {
+    Just(string.uppercased())
+        .eraseToAnyPublisher()
 }
 
 ["hello", "world"].publisher
-    .map(uppercased(of:))
+    .flatMap(maxPublishers: .unlimited, uppercased(of:))
     .sink {
         print("value:", $0)
     }
     .store(in: &subscriptions)
-    
+
 }
 ```
 
