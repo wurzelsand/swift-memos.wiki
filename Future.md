@@ -21,6 +21,7 @@ let future = Future<String, Never> { promise in
         promise(.success("Hello World"))
     }
 }
+print("Go")
 var subscriptions = [AnyCancellable]()
 future
     .sink(receiveCompletion: { print("completion:", $0) }, receiveValue: { print($0) })
@@ -28,7 +29,6 @@ future
 future
     .sink { print("Second:", $0) }
     .store(in: &subscriptions)
-print("Go")
 RunLoop.main.run(until: Date(timeIntervalSinceNow: 2))
 ```
 
