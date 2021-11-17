@@ -192,7 +192,6 @@ Hello
 var subscriptions = Set<AnyCancellable>()
 
 ["H", "e", "l", "l", "o"].publisher
-    .map { String($0) }
     .scan("") { stored, new in
         stored + new
     }
