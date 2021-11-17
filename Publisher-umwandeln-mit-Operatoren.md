@@ -102,10 +102,15 @@ func uppercased(of string: String) -> AnyPublisher<String, Never> {
 }
 ```
 
-Ausgabe:
+Ausgabe: 
 
 ```
 value: HELLO
 value: WORLD
 ```
+
+### Anmerkungen
+
+`map` erzeugt **einen** *Publisher* der die einzelnen Elemente des Datenstroms umwandelt. `flatMap` erzeugt aus den einzelnen Elementen des Datenstroms **mehrere** *Publisher*.
+
 
