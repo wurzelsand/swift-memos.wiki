@@ -4,7 +4,7 @@
 
 Schicke aus einer Schleife die Zahlen von 0 bis 9 über ein `PassthroughSubject` an ein *Sink* und gebe sie als Array aus.
 
-## Ausführung
+### Ausführung
 
 ```swift
 import Combine
@@ -32,7 +32,7 @@ completion: finished
 Program ended with exit code: 0
 ```
 
-## Anmerkungen
+### Anmerkungen
 
 * Mit `collect(3)` würden immer nur maximal 3 Werte zwischengespeichert und dementsprechend mehrere Arrays aus maximal 3 Werten verschickt.
 
@@ -65,6 +65,13 @@ func uppercased(of string: String) -> String {
 }
 ```
 
+Ausgabe:
+
+```
+value: HELLO
+value: WORLD
+```
+
 ## Aufgabe 3: `flatMap`
 
 Gegeben sei ein *Publisher* von Strings:
@@ -92,5 +99,12 @@ func uppercased(of string: String) -> String {
     .store(in: &subscriptions)
     
 }
+```
+
+Ausgabe:
+
+```
+value: HELLO
+value: WORLD
 ```
 
