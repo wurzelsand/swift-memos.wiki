@@ -28,7 +28,7 @@ Implementiere `StringSubscriber` so, dass das Programm Folgendes ausgibt:
 
 * Benachrichtigung, nachdem ein Publisher seinen letzten Wert übertragen hat.
 
-## Ausführung
+### Ausführung
 
 ```swift
 import Combine
@@ -68,7 +68,7 @@ Value received: D
 Completed
 ```
 
-## Anmerkungen
+### Anmerkungen
 
 1. `subscription.request(.max(1))` bedeutet, dass zunächst höchstens ein Wert angefordert wird.
 
