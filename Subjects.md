@@ -10,7 +10,7 @@ enum MyError: Error {
 }
 ```
 
-## Ausführung
+### Ausführung
 
 ```swift
 import Combine
@@ -44,7 +44,7 @@ Program ended with exit code: 0
 
 Ändere das `PassthroughSubject` in ein `CurrentValueSubject`. Prüfe den letzten Wert des *Subjects* bevor du ihn mit dem Fehler beendest.
 
-## Ausführung
+### Ausführung
 
 ```swift
 import Combine
@@ -77,7 +77,7 @@ Completion: failure(Xxxxx.MyError.myFailure)
 Program ended with exit code: 0
 ```
 
-## Anmerkungen
+### Anmerkungen
 
 * Anstatt einen Wert zu senden, kann man den Wert eines *CurrentValueSubjects* direkt ändern: `subject.value = "Hello"`.
 
@@ -85,7 +85,7 @@ Program ended with exit code: 0
 
 Ändere die Ausführung von Aufgabe 1 so um, dass nicht mehr das *Subject* seine Nachrichten überwacht, sondern ein *Publisher* vom Typ *AnyPublisher*.
 
-## Ausführung
+### Ausführung
 
 ```swift
 import Combine
@@ -107,6 +107,6 @@ subject.send("World")
 subject.send(completion: .failure(.myFailure))
 ```
 
-## Anmerkungen
+### Anmerkungen
 
 * `publisher` kann nun nur noch *Subscriptions* vergeben, selbst aber keine Nachrichten über `send` verschicken.
