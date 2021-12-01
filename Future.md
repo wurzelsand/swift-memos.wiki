@@ -47,4 +47,6 @@ Program ended with exit code: 0
 
 * Sobald `future` deklariert wird, wird sein *Closure* gestartet, nicht erst wenn sich ein *Subscriber* als Abonnent einschreibt.
 
+* Sobald im *Closure* `promise(.success())` oder `promise(.failure())` aufgerufen wird, wird das Closure beendet.
+
 * Ich speichere die Abonnements in einem Array aus `AnyCancellable`.
