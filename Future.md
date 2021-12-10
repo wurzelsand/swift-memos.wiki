@@ -47,6 +47,44 @@ Program ended with exit code: 0
 
 * Sobald `future` deklariert wird, wird sein *Closure* gestartet, nicht erst wenn sich ein *Subscriber* als Abonnent einschreibt.
 
-* Sobald im *Closure* `promise(.success())` oder `promise(.failure())` aufgerufen wird, wird das Closure beendet.
-
 * Ich speichere die Abonnements in einem Array aus `AnyCancellable`.
+
+* Sobald im *Closure* `promise(.success())` oder `promise(.failure())` aufgerufen wird, kümmert sich das 'Future'-Objekt darum, dass das 'Result' veröffentlicht wird und ignoriert alle weiteren 'Results'. Ich stelle mir das in etwa so vor:
+
+    ```swift
+    typealias Promise = (Result<Int, Error>) -> Void
+
+    class Future {
+        var finished: Bool = false
+
+        init(handler: (Promise) -> Void) {
+            let promise: Promise = { result in
+                if self.finished { return }
+                switch result {
+                case .failure(let error):
+                    print("failure:", error)
+                case .success(let value):
+                    print("publishing value:", value)
+                }
+                self.finished = true
+            }
+            handler(promise)
+        }
+    }
+
+    let future = Future { promise -> Void in
+        for i in 1...3 {
+            print(i)
+            promise(.success(i))
+        }
+    }
+    ```
+
+    Ausgabe:
+
+    ```
+    1
+    publishing value: 1
+    2
+    3
+    ```
