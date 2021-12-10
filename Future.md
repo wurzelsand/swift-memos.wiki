@@ -49,7 +49,7 @@ Program ended with exit code: 0
 
 * Ich speichere die Abonnements in einem Array aus `AnyCancellable`.
 
-* Sobald im *Closure* `promise(.success())` oder `promise(.failure())` aufgerufen wird, kümmert sich das 'Future'-Objekt darum, dass das 'Result' veröffentlicht wird und ignoriert alle weiteren 'Results'. Ich stelle mir das in etwa so vor:
+* Sobald im *Closure* `promise(.success())` oder `promise(.failure())` aufgerufen wird, kümmert sich das `Future`-Objekt darum, dass das `Result` veröffentlicht wird und ignoriert alle weiteren `Results`. Ich stelle mir das in etwa so vor:
 
     ```swift
     typealias Promise = (Result<Int, Error>) -> Void
