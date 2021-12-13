@@ -13,7 +13,7 @@ let arrayOfPairs = makeArrayOfPairs(array)
 
 Die Funktion `makeArrayOfPairs(array)` soll `[[1, 2], [3, 4], [5, 6]]` ergeben.
 
-## Ausführung
+### Ausführung
 
 ```swift
 func makeArrayOfPairs<T>(_ array: [T]) -> [[T]] {
