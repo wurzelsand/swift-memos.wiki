@@ -1,6 +1,6 @@
 # Publisher mit Timer
 
-## Aufgabe:
+## Aufgabe 1: delay
 
 Gegeben ist ein Publisher, der alle 2 Sekunden die aktuelle Zeit publiziert:
 
@@ -55,3 +55,35 @@ Program ended with exit code: 0
 
 Beschreibung:
 `value: 1` erscheint zwei Sekunden nach `Run`. Eine halbe Sekunde später erscheint `delayed: 1` usw. Direkt nach 6 Sekunden wird `RunLoop.main` verlassen und noch gerade `value: 3` ausgegeben.
+
+## Aufgabe 2: collect
+
+* Nimm die Ausführung aus Aufgabe 1.
+
+Erzeuge aus `publisher` einen weiteren Publisher, der dessen Publizierungen 4 Sekunden lang sammelt und dann als Array ausgibt.
+
+### Ausführung
+
+```swift
+let collectedPublisher = publisher.collect(.byTime(DispatchQueue.main, .seconds(4)))
+
+collectedPublisher
+    .sink { print("collected:", $0) }
+    .store(in: &subscriptions)
+```
+
+Ausgabe:
+
+```
+collected: [1, 2]
+collected: [3, 4]
+...
+```
+
+### Anmerkungen
+
+* Ich kann das Sammeln der Werte zusätzlich zur Zeit auf eine maximale Anzahl der Werte beschränken:
+
+    ```swift
+    let collectedPublisher = publisher.collect(.byTimeOrCount(DispatchQueue.main, .seconds(4), 3))
+    ````
