@@ -116,7 +116,11 @@ class Person {
 }
 ```
 
-Offensichtlich erhält in dem Moment, in dem `speak` zum ersten Mal aufgerufen wird, das Closure eine *Strong Reference* zu `self`. Gleichzeitig besitzt `Person` eine *Strong Reference* zum Closure `speak`. Wenn `speak` hingegen eine Funktion ist, erhält die Funktion ebenfalls eine *Strong Reference* zu `self`, `Person` hingegen besitzt keine *Strong Reference* zur Funktion `speak`.
+Offensichtlich erhält in dem Moment, in dem `speak` zum ersten Mal aufgerufen wird, das Closure eine *Strong Reference* zu `self`. Gleichzeitig besitzt `Person` eine *Strong Reference* zum Closure `speak`. Wenn `speak` hingegen eine Funktion ist, erhält die Funktion ebenfalls eine *Strong Reference* zu `self`, `Person` hingegen besitzt keine *Strong Reference* zur Funktion `speak`. Wenn ein Closure `unowned` sein dürfte, könnte man wahrscheinlich eine Funktion so nachbilden:
+
+```swift
+unowned lazy var speak: () -> Void
+```
 
 
 ## Retain Cycle versteckt 1
