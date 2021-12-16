@@ -55,20 +55,23 @@ Program ended with exit code: 0
     typealias Promise = (Result<Int, Error>) -> Void
 
     class Future {
-        var finished: Bool = false
-
-        init(handler: (Promise) -> Void) {
-            let promise: Promise = { result in
-                if self.finished { return }
+        let promise: Promise = {
+            var finished = false
+            
+            return { result in
+                if finished { return }
                 switch result {
                 case .failure(let error):
                     print("failure:", error)
                 case .success(let value):
                     print("publishing value:", value)
                 }
-                self.finished = true
+                finished = true
             }
-            handler(promise)
+        }()
+
+        init(handler: (Promise) -> Void) {
+            handler(self.promise)
         }
     }
 
