@@ -116,7 +116,7 @@ class Person {
 }
 ```
 
-Offensichtlich wird in dem Moment, in dem `speak` zum ersten Mal aufgerufen wird, eine *Strong Reference* zu `self` erstellt. Wenn `speak` hingegen eine Funktion ist, wird keine *Strong Reference* von `self` erstellt, so als sei `self` automatisch `weak`.
+Offensichtlich erhält in dem Moment, in dem `speak` zum ersten Mal aufgerufen wird, das Closure eine *Strong Reference* zu `self`. Gleichzeitig besitzt `Person` eine *Strong Reference* zum Closure `speak`. Wenn `speak` hingegen eine Funktion ist, erhält die Funktion ebenfalls eine *Strong Reference* zu `self`, `Person` hingegen besitzt keine *Strong Reference* zur Funktion `speak`.
 
 
 ## Retain Cycle versteckt 1
