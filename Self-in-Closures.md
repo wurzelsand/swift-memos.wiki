@@ -67,7 +67,7 @@ Welche Möglichkeiten gibt es, den *Retain-Cycle* aufzulösen?
   
 ### Anmerkungen
   
-`self` in einem Closure erzeugt nur dann ein *Retain Cycle*, wenn das Objekt eine Referenz auf das Closure speichert. Im folgenden gibt es daher kein *Retain Cycle*:
+`self` in einem Closure erzeugt nur dann ein *Retain Cycle*, wenn das Objekt eine Referenz auf das Closure speichert. Im folgenden gibt es daher ***kein*** *Retain Cycle*:
   
 ```swift
 import Foundation
@@ -97,7 +97,7 @@ do {
 dispatchGroup.wait()
 ```
 
-Sehr wohl ein Retain Cycle gäbe es aber hier:
+Sehr wohl ein Retain Cycle gibt es aber hier:
 
 ```swift
 class Person {
