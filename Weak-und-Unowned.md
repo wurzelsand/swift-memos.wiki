@@ -26,7 +26,7 @@ Driver deinit
 Car deinit
 ```
 
-## Ausführung
+### Ausführung
 
 ```swift
 class Car {
@@ -61,7 +61,7 @@ trip()
 
 Ändern wir das vorherige Beispiel und setzen diesmal voraus, dass `Car` immer einen `Driver` haben **muss**, diese Eigenschaft also nicht `nil` sein kann.
 
-## Ausführung
+### Ausführung
 
 ```swift
 class Car {
@@ -94,6 +94,6 @@ func trip() {                           // (0)  0  | (0)  0   -> enter function
 trip()
 ```
 
-## Diskussion
+### Anmerkungen
 
 * `weak` Objekte müssen immer optional sein. `unowned` Objekte können optional sein, sind es aber in der Regel nicht.
