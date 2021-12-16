@@ -29,7 +29,7 @@ do {
 
 Welche Möglichkeiten gibt es, den *Retain-Cycle* aufzulösen?
 
-## Ausführung
+### Ausführung
 
 * `unowned`
 
@@ -65,7 +65,7 @@ Welche Möglichkeiten gibt es, den *Retain-Cycle* aufzulösen?
   }
   ```
   
-## Diskussion
+### Anmerkungen
   
 `self` in einem Closure erzeugt nur dann ein *Retain Cycle*, wenn das Objekt eine Referenz auf das Closure speichert. Im folgenden gibt es daher kein *Retain Cycle*:
   
@@ -97,7 +97,29 @@ do {
 dispatchGroup.wait()
 ```
 
-### Retain Cycle versteckt I
+Sehr wohl ein Retain Cycle gäbe es aber hier:
+
+```swift
+class Person {
+    var sentence: String = "Hello!"
+    
+    lazy var speak: () -> Void = {
+        DispatchQueue.global(qos: .default).async {
+            print(self.sentence)
+            dispatchGroup.leave()
+        }
+    }
+    
+    deinit {
+        print("deinit")
+    }
+}
+```
+
+Offensichtlich wird in dem Moment, in dem `speak` zum ersten Mal aufgerufen wird, eine *Strong Reference* zu `self` erstellt. Wenn `speak` hingegen eine Funktion ist, wird keine *Strong Reference* von `self` erstellt, so als sei `self` automatisch `weak`.
+
+
+## Retain Cycle versteckt 1
 
 Manchmal erkennt man nicht auf den ersten Blick, dass ein Objekt eine Referenz auf ein Closure speichert. Bei [SwiftBySundell](https://www.swiftbysundell.com/clips/6/) bin ich z. B. auf so etwas gestoßen:
 
@@ -194,7 +216,7 @@ do {
 
 Wenn wir also eine Methode einer Instanzvariablen unserer Klasse aufrufen und ihr ein Closure, das eine Referenz auf `self` enthält, als Parameter übergeben, muss dieses `self` entweder `weak` oder `unowned` sein.
 
-### Retain Cycle versteckt II
+## Retain Cycle versteckt 2
 
 Auch hier kann es sein, dass man den *Retain Cycle* übersieht:
 
