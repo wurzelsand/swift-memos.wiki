@@ -192,7 +192,7 @@ Hello
 var subscriptions = Set<AnyCancellable>()
 
 ["H", "e", "l", "l", "o"].publisher
-    .scan("") { stored, new in
+    .scan("") { stored, new in // .scan("", +)
         return stored + new
     }
     .sink {
