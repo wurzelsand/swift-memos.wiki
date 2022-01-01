@@ -87,3 +87,104 @@ collected: [3, 4]
     ```swift
     let collectedPublisher = publisher.collect(.byTimeOrCount(DispatchQueue.main, .seconds(4), 3))
     ````
+
+## Aufgabe 3: debounce
+
+Ich möchte die Tastatureingabe eines Benutzers simulieren, bei der die eingegebenen Buchstaben immer so lange gesammelt werden, bis er eine Sekunde lang pausiert. Erst dann werden die gesammelten Buchstaben ausgegeben. Dazu nutze ich zunächst ein Array aus Tuples:
+
+```swift
+let letters: [(TimeInterval, String)] =
+    [(0, "H"), (0.2, "e"), (0.2, "l"), (1.5, "l"), (0.2, "o")]
+```
+
+Simuliert werden soll hier: Der Benutzer gibt sofort den Buchstaben "H" ein, 0,2 Sekunden später folgt der Buchstabe "e" und wieder 0,2 Sekunden später der Buchstabe "l". Dann pausiert der Benutzer 1,5 Sekunden lang bevor er mit der Eingabe fortfährt.
+
+Dazu erweitere ich die Klasse `Subject`:
+
+```swift
+extension Subject where Output == String {
+    func feed(with data: [(TimeInterval, String)], overtime: TimeInterval = 2) {
+        guard let entry = data.first else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + overtime) { // #1
+                self.send(completion: .finished)
+            }
+            return
+        }
+        let remaining = Array(data.dropFirst())
+        DispatchQueue.main.asyncAfter(deadline: .now() + entry.0) {
+            self.send(entry.1)
+            self.feed(with: remaining, overtime: overtime)
+        }
+    }
+}
+```
+
+Erstelle nun zwei Subscriptions: Eine, die die gesammelten Buchstaben sofort nach der simulierten Eingabe ausgibt und eine andere, die immer erst nach einer einsekündigen Pause die Eingabe ausgibt.
+
+### Ausführung
+
+```swift
+import Foundation
+import Combine
+
+var subscriptions = Set<AnyCancellable>()
+
+let letters: [(TimeInterval, String)] =
+    [(0, "H"), (0.2, "e"), (0.2, "l"), (1.5, "l"), (0.2, "o")]
+
+extension Subject where Output == String {
+    func feed(with data: [(TimeInterval, String)], overtime: TimeInterval = 2) {
+        guard let entry = data.first else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + overtime) { // #1
+                self.send(completion: .finished)
+            }
+            return
+        }
+        let remaining = Array(data.dropFirst())
+        DispatchQueue.main.asyncAfter(deadline: .now() + entry.0) {
+            self.send(entry.1)
+            self.feed(with: remaining, overtime: overtime)
+        }
+    }
+}
+
+let subject = PassthroughSubject<String, Never>()
+subject.feed(with: letters)
+let scan = subject
+    .scan("", +)
+    .share() // #2
+
+scan
+    .sink {
+        print("immediately:", $0)
+    }
+    .store(in: &subscriptions)
+
+scan
+    .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
+    .sink(receiveCompletion: { print("completed:", $0) },
+          receiveValue: { print("debounced:", $0) })
+    .store(in: &subscriptions)
+
+RunLoop.main.run(until: Date(timeIntervalSinceNow: 5))
+```
+
+Ausgabe:
+
+```
+immediately: H
+immediately: He
+immediately: Hel
+debounced: Hel
+immediately: Hell
+immediately: Hello
+debounced: Hello
+completed: finished
+Program ended with exit code: 0
+```
+
+### Anmerkungen:
+
+1. `overtime`: `.finished` darf nicht sofort nach dem letzten Element gesendet werden, damit `.debounce` noch die Möglichkeit hat, die Pause abzuwarten.
+
+2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Das Subject sollte eigentlich in meinem Beispiel bereits nach 0 Sekunden den Buchstaben "H" senden Daher hätte ich erwartet, dass die beiden Subscriptions zu spät erzeugt werden.
