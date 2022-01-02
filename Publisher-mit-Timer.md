@@ -195,13 +195,9 @@ Program ended with exit code: 0
 
     extension Subject where Output == String {
         ...
-                DispatchQueue.global().asyncAfter(deadline: .now() + overtime) { # !
-                    self.send(completion: .finished)
-                }
-        ...
             DispatchQueue.global().asyncAfter(deadline: .now() + entry.0) { # !
                 self.send(entry.1)
                 self.feed(with: remaining, overtime: overtime)
             }
-        ...
+    ...
     ```
