@@ -187,4 +187,21 @@ Program ended with exit code: 0
 
 1. `overtime`: `.finished` darf nicht sofort nach dem letzten Element gesendet werden, damit `.debounce` noch die Möglichkeit hat, die Pause abzuwarten.
 
-2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Das Subject sollte eigentlich in meinem Beispiel bereits nach 0 Sekunden den Buchstaben "H" senden. Daher hätte ich erwartet, dass die beiden Subscriptions zu spät erzeugt werden.
+2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Das Subject sollte eigentlich in meinem Beispiel bereits nach 0 Sekunden den Buchstaben "H" senden. Daher hätte ich erwartet, dass die beiden Subscriptions zu spät erzeugt werden. Da hier jedoch alle Befehle an denselben Thread - nämlich den Hauptthread - gesendet werden, kann es durchaus sein, dass die Subscriptions rechtzeitig erzeugt werden. Insbesondere wenn ich das Senden der Elemente aus dem Subject in einen anderen Thread verschiebe, sollte ich lieber darauf achten, dass der erste Buchstabe mit Verzögerung gesendet wird, hier nach 0,1 Sekunden:
+
+```swift
+let letters: [(TimeInterval, String)] =
+    [(0.1, "H"), (0.2, "e"), (0.2, "l"), (1.5, "l"), (0.2, "o")] # !
+
+extension Subject where Output == String {
+    ...
+            DispatchQueue.global().asyncAfter(deadline: .now() + overtime) { # !
+                self.send(completion: .finished)
+            }
+    ...
+        DispatchQueue.global().asyncAfter(deadline: .now() + entry.0) { # !
+            self.send(entry.1)
+            self.feed(with: remaining, overtime: overtime)
+        }
+    ...
+```
