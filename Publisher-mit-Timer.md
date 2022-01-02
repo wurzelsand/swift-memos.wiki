@@ -90,7 +90,7 @@ collected: [3, 4]
 
 ## Aufgabe 3: debounce
 
-Ich möchte die Tastatureingabe eines Benutzers simulieren, bei der die eingegebenen Buchstaben immer so lange gesammelt werden, bis die Eingabe für eine Sekunde pausiert. Erst dann werden die gesammelten Buchstaben ausgegeben. Dazu nutze ich zunächst ein Array aus Tuples:
+Ich möchte die Tastatureingabe eines Benutzers simulieren, bei der die eingegebenen Buchstaben immer so lange gesammelt werden, bis die Eingabe für eine Sekunde pausiert. Erst dann werden die gesammelten Buchstaben ausgegeben. Als Model verwende ich ein Array aus Tuples:
 
 ```swift
 let letters: [(TimeInterval, String)] =
