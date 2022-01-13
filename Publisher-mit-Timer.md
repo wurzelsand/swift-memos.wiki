@@ -270,3 +270,52 @@ Program ended with exit code: 0
 ### Anmerkungen
 
 1. Wenn ich immer den ersten Wert nach der letzten Publikation senden möchte, wähle ich `latest: false`.
+
+## Aufgabe 5: timeout
+
+Wieder habe ich einen übergeordneten Publisher und einen zweiten Publisher. Der zweite Publisher soll mit einem Fehler beendet werden, wenn er länger als eine Sekunde auf einen Wert des übergeordneten Publishers warten musste.
+
+### Ausführung
+
+* `extension Subject where Output == String` mit `func feed(with data: [(TimeInterval, String)], overtime: TimeInterval = 2)` wie oben.
+
+```swift
+import Foundation
+import Combine
+
+var subscriptions = Set<AnyCancellable>()
+
+let letters: [(TimeInterval, String)] =
+[(0.5, "#1"), (0.5, "#2"), (0.5, "#3"), (2.0, "#4"), (0.5, "#5")]
+
+enum MyError: Error {
+    case timeout
+}
+
+let subject = PassthroughSubject<String, MyError>()
+subject.feed(with: letters)
+
+let timedOut = subject.timeout(.seconds(1), scheduler: DispatchQueue.main, customError: { .timeout }) // #1
+
+timedOut
+    .sink(receiveCompletion: { print("completed:", $0) },
+          receiveValue: { print($0) })
+    .store(in: &subscriptions)
+
+
+RunLoop.main.run(until: Date(timeIntervalSinceNow: 5))
+```
+
+Ausgabe:
+
+```
+#1
+#2
+#3
+completed: failure(.MyError.timeout)
+Program ended with exit code: 0
+```
+
+### Anmerkungen:
+
+1. Auf `customError` kann ich auch verzichten, wenn der Publisher ohne einen Fehler beendet werden soll.
