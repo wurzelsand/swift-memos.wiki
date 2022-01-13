@@ -201,3 +201,68 @@ Program ended with exit code: 0
             }
     ...
     ```
+
+## Aufgabe 4: throttle
+
+Ich möchte einen Publisher drosseln. Er soll zum einen nur dann publizieren, wenn sein übergeordneter Publisher einen neuen Wert heraus bringt. Zum anderen soll aber maximal einmal pro Sekunde ein neuer Wert publiziert werden. Zwischen den Publikationen soll also mindestens 1 Sekunde liegen. Ein Sonderfall ist der erste Wert: Dieser soll sofort publiziert werden.
+
+Ich sehe mir ein Model an wie in Aufgabe 3:
+
+```swift
+let letters: [(TimeInterval, String)] =
+[(0.5, "#1"), (2.0, "#2"), (0.1, "#3"), (0.1, "#4"), (0.5, "#5")]
+```
+
+0.5 Sekunden nach Programmstart soll der übergeordnete Publisher "#1" heraus geben. Mein Throttle-Publisher soll, da es sein erster Wert ist, diesen sofort publizieren. Danach verstreicht eine Sekunde, ohne dass es einen neuen Wert gibt. Erst nach einer weiteren Sekunde wird "#2" heraus gebracht. Sofort soll dieser Wert vom Throttle-Publisher publiziert werden. Nach jeweils einer zehntel Sekunde werden die Werte "#3" und "#4" heraus gebracht. Diese sollen aber nicht sofort publiziert werden, da noch keine ganze Sekunde vergangen ist, seitdem der letzte Wert publiziert wurde. Auch nach einer weitern halben Sekunde wird "#5" nicht sofort publiziert. Erst nach 3 weiteren zehntel Sekunden ist die Sekunde ganz vergangen. Welcher Wert soll nun publiziert werden? Ich entscheide mich dafür, dass immer der zuletzt herausgebrachte Wert publiziert wird. Das wäre also die "#5"
+
+### Ausführung
+
+```swift
+import Foundation
+import Combine
+
+var subscriptions = Set<AnyCancellable>()
+
+let letters: [(TimeInterval, String)] =
+[(0.5, "#1"), (2.0, "#2"), (0.1, "#3"), (0.1, "#4"), (0.5, "#5")]
+
+extension Subject where Output == String {
+    func feed(with data: [(TimeInterval, String)], overtime: TimeInterval = 2) {
+        guard let entry = data.first else {
+            DispatchQueue.global().asyncAfter(deadline: .now() + overtime) {
+                self.send(completion: .finished)
+            }
+            return
+        }
+        let remaining = Array(data.dropFirst())
+        DispatchQueue.global().asyncAfter(deadline: .now() + entry.0) {
+            self.send(entry.1)
+            self.feed(with: remaining, overtime: overtime)
+        }
+    }
+}
+
+let subject = PassthroughSubject<String, Never>()
+subject.feed(with: letters)
+
+let throttled = subject
+    .throttle(for: .seconds(1), scheduler: DispatchQueue.main, latest: true)
+
+throttled
+    .sink {
+        print($0)
+    }
+    .store(in: &subscriptions)
+
+
+RunLoop.main.run(until: Date(timeIntervalSinceNow: 4))
+```
+
+Ausgabe:
+
+```
+#1
+#2
+#5
+Program ended with exit code: 0
+```
