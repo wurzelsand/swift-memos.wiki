@@ -91,3 +91,5 @@ Program ended with exit code: 0
     2
     3
     ```
+
+    Ein `Future`-Objekt stelle ich also her, indem ich ihm eine Funktion übergebe, die einen einzelnen Parameter benötigt, um aufgerufen zu werden. Diesen Parameter stellt mir das `Future`-Objekt zur Verfügung. Ich selber kann diesen Parameter in meiner Funktion verwenden. Bei dem Parameter, das mir das `Future`-Objekt zur Verfügung stellt, handelt es sich um eine Funktion, die ich mit einem beliebigen `Result` als Parameter aufrufen kann. Was dieser Aufruf bewirkt, liegt in der Verantwortung des `Future`-Objekts: Es sendet entweder einen Wert (bei `.success(value)`) oder einen Fehler (bei `.failure(error)`)an seine Subscriber.
