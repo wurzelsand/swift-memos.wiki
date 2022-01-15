@@ -328,7 +328,7 @@ Schreibe einen Timer der jede halbe Sekunde das aktuelle Datum publiziert. Verbi
 
 * Der zweite misst das Zeitintervall zur vorherigen Publikation im `DispatchQueue`.
 
-* Der zweite misst das Zeitintervall zur vorherigen Publikation im `RunLoop`.
+* Der dritte misst das Zeitintervall zur vorherigen Publikation im `RunLoop`.
 
 Nach 3 Sekunden wird das Programm abgebrochen.
 
@@ -350,7 +350,7 @@ publisher
     
 publisher
     .measureInterval(using: DispatchQueue.main)
-    .sink { print("DispQue", Double($0.magnitude) * 1e-9) }
+    .sink { print("DispQue", Double($0.magnitude) * 1e-9) } // #1
     .store(in: &subscriptions)
 
 publisher
@@ -387,4 +387,4 @@ Program ended with exit code: 0
 
 ### Anmerkungen
 
-* Im `DispatchQueue` wird das Zeitintervall nicht in Sekunden sondern in Nanosekunden gemessen.
+1. Im `DispatchQueue` wird das Zeitintervall nicht in Sekunden sondern in Nanosekunden gemessen.
