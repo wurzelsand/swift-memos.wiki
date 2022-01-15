@@ -320,7 +320,7 @@ Program ended with exit code: 0
 
 1. Auf `customError` kann ich auch verzichten, wenn der Publisher ohne einen Fehler beendet werden soll.
 
-## Aufgabe 5: `measureInterval`
+## Aufgabe 6: `measureInterval`
 
 Schreibe einen Timer der jede halbe Sekunde das aktuelle Datum publiziert. Verbinde 3 Subscriber:
 
