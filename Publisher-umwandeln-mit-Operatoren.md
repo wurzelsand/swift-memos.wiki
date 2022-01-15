@@ -219,7 +219,7 @@ Welche Operatoren gibt es sonst noch?
 
 * Nur `completion` durchlassen: `ignoreOutput()`
 
-* Nur ersten (/letzten Wert), der ein Kriterium erfüllt, durchlassen: `first { }` (/`last { }`)
+* Nur ersten (/letzten) Wert der ein Kriterium erfüllt, durchlassen: `first { }` (/`last { }`)
 
 * Die ersten 42 Werte überspringen: `dropFirst(42)`
 
