@@ -319,3 +319,72 @@ Program ended with exit code: 0
 ### Anmerkungen:
 
 1. Auf `customError` kann ich auch verzichten, wenn der Publisher ohne einen Fehler beendet werden soll.
+
+## Aufgabe 5: `measureInterval`
+
+Schreibe einen Timer der jede halbe Sekunde das aktuelle Datum publiziert. Verbinde 3 Subscriber:
+
+* Der erste soll die Daten des Timers nummerieren und die Nummer des aktuellen Datums ausgeben.
+
+* Der zweite misst das Zeitintervall zur vorherigen Publikation im `DispatchQueue`.
+
+* Der zweite misst das Zeitintervall zur vorherigen Publikation im `RunLoop`.
+
+Nach 3 Sekunden wird das Programm abgebrochen.
+
+### Ausführung
+
+```swift
+import Foundation
+import Combine
+
+var subscriptions = Set<AnyCancellable>()
+
+let publisher = Timer.publish(every: 0.5, on: .main, in: .common)
+    .autoconnect()
+
+publisher
+    .scan(0) { count, date in count + 1 }
+    .sink { print($0, "received") }
+    .store(in: &subscriptions)
+    
+publisher
+    .measureInterval(using: DispatchQueue.main)
+    .sink { print("DispQue", Double($0.magnitude) * 1e-9) }
+    .store(in: &subscriptions)
+
+publisher
+    .measureInterval(using: RunLoop.main)
+    .sink { print("RunLoop", $0.magnitude) }
+    .store(in: &subscriptions)
+
+RunLoop.main.run(until: Date(timeIntervalSinceNow: 3))
+```
+
+Ausgabe:
+
+```
+1 received
+DispQue 0.5026756600000001
+RunLoop 0.5026719570159912
+2 received
+DispQue 0.500365972
+RunLoop 0.5003399848937988
+3 received
+DispQue 0.49698649800000005
+RunLoop 0.49706006050109863
+4 received
+DispQue 0.500792282
+RunLoop 0.5007069110870361
+5 received
+DispQue 0.501335313
+RunLoop 0.501331090927124
+6 received
+DispQue 0.502850804
+RunLoop 0.5028469562530518
+Program ended with exit code: 0
+```
+
+### Anmerkungen
+
+* Im `DispatchQueue` wird das Zeitintervall nicht in Sekunden sondern in Nanosekunden gemessen.
