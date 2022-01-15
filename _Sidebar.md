@@ -5,6 +5,7 @@
 * [Sequences für for ... in](Sequences-für-for-...-in)
 * [Notification Center](Notification-Center)
 * [Eigene Subscriber](Eigene-Subscriber)
+* [Filter](Filter)
 * [Future](Future)
 * [Publisher umwandeln mit Operatoren](Publisher-umwandeln-mit-Operatoren)
 * [Publisher mit Timer](Publisher-mit-Timer)
