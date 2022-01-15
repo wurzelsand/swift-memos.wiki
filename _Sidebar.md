@@ -7,6 +7,7 @@
 * [Eigene Subscriber](Eigene-Subscriber)
 * [Subjects](Subjects)
 * [Filter](Filter)
+* [Mehrere Publisher kombinieren](Mehrere-Publisher-kombinieren)
 * [Future](Future)
 * [Publisher umwandeln mit Operatoren](Publisher-umwandeln-mit-Operatoren)
 * [Publisher mit Timer](Publisher-mit-Timer)
