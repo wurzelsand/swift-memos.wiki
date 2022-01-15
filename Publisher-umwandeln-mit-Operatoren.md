@@ -200,31 +200,3 @@ var subscriptions = Set<AnyCancellable>()
     }
     .store(in: &subscriptions)
 ```
-
-## Aufgabe 5: Weitere Operatoren
-
-Welche Operatoren gibt es sonst noch?
-
-### Vorschläge
-
-* Jedes `nil` mit einem bestimmten Wert ersetzen: `replaceNil(with:)`
-
-* Jedesmal wenn nichts gesendet wird, einen Wert einfügen: `replaceEmpty(with:)`
-
-* Nur Werte durchlassen, die ein Kriterium erfüllen: `filter { }`
-
-* Aufeinanderfolgende Wiederholungen entfernen: `removeDuplicates()`
-
-* Die Elemente eines Arrays umwandeln und `nil` aussortieren: `compactMap { }`
-
-* Nur `completion` durchlassen: `ignoreOutput()`
-
-* Nur ersten (/letzten) Wert der ein Kriterium erfüllt, durchlassen: `first { }` (/`last { }`)
-
-* Die ersten 42 Werte überspringen: `dropFirst(42)`
-
-* Alle Werte überspringen, solange ein Kriterium erfüllt ist: `drop { }`
-
-* Nur die ersten 42 durchlassen, dann beenden: `prefix(42)`
-
-* Nur solange ein Kriterium erfüllt ist, Werte durchlassen und beenden: `prefix { }` 
