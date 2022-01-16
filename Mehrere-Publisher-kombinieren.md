@@ -51,7 +51,50 @@ Program ended with exit code: 0
 
 * Mit `prepend` lassen sich Werte oder Publisher auch **vor** den Publisher einfügen.
 
-## Aufgabe 2: Zwischen Publishern wechseln
+## Aufgabe 2: Publisher mit `merge` zusammenfügen
+
+Während `append` aus Aufgabe 1 Publisher nacheinander abarbeitet, möchte ich nun Publisher so zusammenfügen, dass die Reihenfolge der gesendeten Elemente in der Reihenfolge abgearbeitet werden, in der sie zeitlich gesendet werden.
+
+Schreibe ein Programm, dass die Zahlen von 1 bis 6 über zwei getrennte Publisher veröffentlicht: Der `publisher1` soll alle ungeraden Zahlen senden, der `publisher2` alle geraden. Vereinige beide Publisher, so dass sie von derselben Subscription abgearbeitet und ausgegeben werden.
+
+### Ausführung
+
+```swift
+import Foundation
+import Combine
+
+let publisher1 = PassthroughSubject<String, Never>()
+let publisher2 = PassthroughSubject<String, Never>()
+
+let subscription = publisher1.merge(with: publisher2)
+    .sink { print("subscription:", $0) }
+
+for i in 1...6 {
+    if i.isMultiple(of: 2) {
+        publisher2.send("publisher2: \(i)")
+    } else {
+        publisher1.send("publisher1: \(i)")
+    }
+}
+```
+
+Ausgabe:
+
+```
+subscription: publisher1: 1
+subscription: publisher2: 2
+subscription: publisher1: 3
+subscription: publisher2: 4
+subscription: publisher1: 5
+subscription: publisher2: 6
+Program ended with exit code: 0
+```
+
+## Aufgabe 3: `combineLatest`
+
+## Aufgabe 4: `zip`
+
+## Aufgabe 5: Zwischen Publishern wechseln
 
 Ich habe zwei Publisher in Form von `PassthroughSubjects`:
 
