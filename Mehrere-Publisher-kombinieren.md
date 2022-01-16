@@ -53,7 +53,7 @@ Program ended with exit code: 0
 
 ## Aufgabe 2: Publisher mit `merge` zusammenfügen
 
-Während `append` aus Aufgabe 1 Publisher nacheinander abarbeitet, möchte ich nun Publisher so zusammenfügen, dass die Reihenfolge der gesendeten Elemente in der Reihenfolge abgearbeitet werden, in der sie zeitlich gesendet werden.
+Während `append` aus Aufgabe 1 Publisher nacheinander abarbeitet, möchte ich nun Publisher so zusammenfügen, dass die Elemente in der Reihenfolge abgearbeitet werden, in der sie zeitlich gesendet werden.
 
 Schreibe ein Programm, dass die Zahlen von 1 bis 6 über zwei getrennte Publisher veröffentlicht: Der `publisher1` soll alle ungeraden Zahlen senden, der `publisher2` alle geraden. Vereinige beide Publisher, so dass sie von derselben Subscription abgearbeitet und ausgegeben werden.
 
@@ -91,6 +91,42 @@ Program ended with exit code: 0
 ```
 
 ## Aufgabe 3: `combineLatest`
+
+Ich möchte Werte, die in einem Zusammenhang stehen, so kombinieren, dass ich immer über den aktuellen Stand informiert werde.
+
+Hier sollen die Stunde des Tages und Ort eines Flugzeugs auf dem Flug von Frankreich nach Polen im Zusammenhang stehen: Zur fünften Stunde befindet sich das Flugzeug noch nicht in der Luft. Zur sechsten Stunde befindet es sich zunächst über Frankreich dann über Deutschland. Zur siebten Stunde ist es immer noch über Deutschland und später über Polen. Die achte Stunde beginnt und das Flugzeug befindet sich immer noch über Polen.
+
+### Ausführung
+
+```swift
+import Foundation
+import Combine
+
+let timePublisher = PassthroughSubject<Int, Never>()
+let countryPublisher = PassthroughSubject<String, Never>()
+
+let subscription = timePublisher.combineLatest(countryPublisher)
+    .sink { print("\($0)th hour: airplane above \($1)") }
+
+timePublisher.send(5)
+timePublisher.send(6)
+countryPublisher.send("France")
+countryPublisher.send("Germany")
+timePublisher.send(7)
+countryPublisher.send("Poland")
+timePublisher.send(8)
+```
+
+Ausgabe:
+
+```
+6th hour: airplane above France
+6th hour: airplane above Germany
+7th hour: airplane above Germany
+7th hour: airplane above Poland
+8th hour: airplane above Poland
+Program ended with exit code: 0
+```
 
 ## Aufgabe 4: `zip`
 
