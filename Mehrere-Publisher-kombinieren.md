@@ -130,6 +130,63 @@ Program ended with exit code: 0
 
 ## Aufgabe 4: `zip`
 
+Ich habe zwei Publisher die zusammengehörende Elemente publizieren. Die beiden Publisher laufen aber nicht ganz synchron, es sollen aber zusammengehörende Elemente als Tuple zusammengefügt und weitergeschickt werden.
+
+Ich stelle mir eine Fabrik für Spielzeugtiere vor: In ihr werden an zwei Fließbändern Köpfe und Körper getrennt voneinander produziert. Unabhängig davon wie unterschiedlich schnell die Fließbänder produzieren, dürfen aber nur zusammengehörende Köpfe und Körper zusammengesetzt werden.
+
+### Ausführung
+
+```swift
+import Foundation
+import Combine
+
+struct Head {
+    let description: String
+}
+
+struct Body {
+    let description: String
+}
+
+let animals = ["duck", "cat", "dog", "horse"]
+
+let headPublisher = PassthroughSubject<Head, Never>()
+let bodyPublisher = PassthroughSubject<Body, Never>()
+
+let subscription = headPublisher.zip(bodyPublisher)
+    .sink { print($0.description, "+", $1.description) }
+
+var animalsHeadIterator = animals.makeIterator()
+var animalsBodyIterator = animals.makeIterator()
+
+for _ in 1...9 {
+    if Bool.random() {
+        if let animal = animalsHeadIterator.next() {
+            let head = Head(description: animal + "-head")
+            headPublisher.send(head)
+        }
+    } else {
+        if let animal = animalsBodyIterator.next() {
+            let body = Body(description: animal + "-body")
+            bodyPublisher.send(body)
+        }
+    }
+}
+```
+
+Ausgabe:
+
+```
+duck-head + duck-body
+cat-head + cat-body
+dog-head + dog-body
+horse-head + horse-body
+```
+
+### Anmerkungen
+
+* Es kann durchaus passieren, dass das eine Fließband noch nicht mit seiner Produktion fertig ist und daher das Tier nicht zusammengesetzt werden kann.
+
 ## Aufgabe 5: Zwischen Publishern wechseln
 
 Ich habe zwei Publisher in Form von `PassthroughSubjects`:
