@@ -326,7 +326,7 @@ Program ended with exit code: 0
 
 Schreibe einen Timer der jede halbe Sekunde das aktuelle Datum publiziert. Verbinde 3 Subscriber:
 
-* Der erste soll die Daten des Timers nummerieren und die Nummer des aktuellen Datums ausgeben.
+* Der erste soll die Daten des Timers zählen und jede halbe Sekunde den nächsten Zähler ausgeben (1, 2, 3, ...).
 
 * Der zweite misst das Zeitintervall zur vorherigen Publikation im `DispatchQueue`.
 
