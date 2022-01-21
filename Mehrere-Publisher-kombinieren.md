@@ -130,7 +130,7 @@ Program ended with exit code: 0
 
 ## Aufgabe 4: `zip`
 
-Ich habe zwei Publisher die zusammengehörende Elemente publizieren. Die beiden Publisher laufen aber nicht ganz synchron, es sollen aber zusammengehörende Elemente als Tuple zusammengefügt und weitergeschickt werden.
+Ich habe zwei Publisher die zusammengehörende Elemente publizieren. Auch wenn beide Publisher nicht ganz synchron laufen sollten, müssen alle zusammengehörenden Elemente als Tuple zusammengefügt und weitergeschickt werden.
 
 Ich stelle mir eine Fabrik für Spielzeugtiere vor: In ihr werden an zwei Fließbändern Köpfe und Körper getrennt voneinander produziert. Unabhängig davon wie unterschiedlich schnell die Fließbänder produzieren, dürfen aber nur zusammengehörende Köpfe und Körper zusammengesetzt werden.
 
@@ -185,7 +185,7 @@ horse-head + horse-body
 
 ### Anmerkungen
 
-* Es kann durchaus passieren, dass das eine Fließband noch nicht mit seiner Produktion fertig ist und daher das Tier nicht zusammengesetzt werden kann.
+* Es kann durchaus passieren, dass das eine Fließband noch nicht mit seiner Produktion fertig ist und daher das Tier nicht zusammengesetzt werden kann. Dann fehlt z. B. `horse-head mit + horse-body`.
 
 ## Aufgabe 5: Zwischen Publishern wechseln
 
@@ -196,7 +196,7 @@ let publisher1 = PassthroughSubject<Int, Never>()
 let publisher2 = PassthroughSubject<Int, Never>()
 ```
 
-Der eine sendet immer negative Zahlen, der andere positive. Es sollen aber immer nur von einem der Publisher Werte empfangen werden.
+Der eine sendet immer negative Zahlen, der andere positive. Es sollen abwechselnd immer nur von einem der Publisher Werte empfangen werden.
 
 ### Ausführung
 
