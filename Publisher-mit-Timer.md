@@ -202,6 +202,8 @@ Program ended with exit code: 0
     ...
     ```
 
+* Der Begriff Entprellen (debounce) kommt von dem Effekt des Prellens elektromechanischer Schalter, bei der ein elastisches Zurückprallen der Federung einer Taste einen Störeffekt verursacht.
+
 ## Aufgabe 4: throttle
 
 Ich nehme wieder einen Subject als übergeordneten Publisher und einen zweiten Publisher, der die Sendungen des ersten Publishers drosseln soll. Dieser zweite Publisher soll zum einen nur dann publizieren, wenn sein übergeordneter Publisher einen neuen Wert heraus bringt. Zum anderen soll maximal einmal pro Sekunde ein neuer Wert publiziert werden. Zwischen den Publikationen soll also mindestens 1 Sekunde liegen. Ein Sonderfall ist der erste Wert: Dieser soll sofort publiziert werden, wenn der übergeordnete Publisher ihn sendet.
