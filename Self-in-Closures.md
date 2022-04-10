@@ -97,7 +97,7 @@ do {
 dispatchGroup.wait()
 ```
 
-Sehr wohl ein Retain Cycle gibt es aber hier:
+Sehr wohl ein Retain Cycle gibt es aber in dieser Closure-Variante:
 
 ```swift
 class Person {
@@ -116,12 +116,22 @@ class Person {
 }
 ```
 
-Offensichtlich erhält in dem Moment, in dem `speak` zum ersten Mal aufgerufen wird, das Closure eine *Strong Reference* zu `self`. Gleichzeitig besitzt `Person` eine *Strong Reference* zum Closure `speak`. Wenn `speak` hingegen eine Funktion ist, erhält die Funktion ebenfalls eine *Strong Reference* zu `self`, `Person` hingegen besitzt keine *Strong Reference* zur Funktion `speak`. Wenn ein Closure `unowned` sein dürfte, könnte man wahrscheinlich eine Funktion so nachbilden:
+Offensichtlich erhält das `speak`-Closure eine *Strong Reference* von `peter`, sobald es zum ersten Mal aufgerufen wird. Gleichzeitig besitzt `peter` eine *Strong Reference* des Closures `speak`. Wenn `speak` hingegen eine Funktion ist, besitzt `peter` keine Referenz von `speak`, weil `speak` vermutlich nicht wirklich Teil des `Person`-Objekts `peter` ist, wie ich aus dem alternativen Methodenaufruf erkenne:
 
 ```swift
-unowned lazy var speak: () -> Void
+Person.speak(peter)()
 ```
 
+`speak` scheint also in Wirklichkeit eine globale Funktion im `Person`-Namensbereich zu sein, der man das Objekt, auf den es sich beziehen soll, als Parameter mitgibt:
+
+```swift
+func speak(_ person: Person) {
+    DispatchQueue.global(qos: .default).async {
+        print(person.sentence)
+        dispatchGroup.leave()
+    }
+}
+```
 
 ## Retain Cycle versteckt 1
 
