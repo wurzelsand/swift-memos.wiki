@@ -131,6 +131,12 @@ func speak(_ person: Person) {
         dispatchGroup.leave()
     }
 }
+
+extension Person {
+    static func speak(_ person: Person) -> () -> Void {
+        return { My_Project.speak(person) }
+    }
+}
 ```
 
 ## Retain Cycle versteckt 1
