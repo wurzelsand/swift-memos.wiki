@@ -1,5 +1,13 @@
 # Self in Closures
 
+## Themen
+
+* Retain Cycle
+
+* `weak`, `unowned`, Capture List
+
+* `deinit`
+
 ## Aufgabe
 
 Wir erzeugen innerhalb des `do`-Blocks ein Objekt der Klasse `Person`. Eigentlich sollte das Objekt nach Beendigung des `do`-Blocks deinitialisiert werden. Da wir hier aber ein *Retain-Cycle* haben, wird `deinit` nicht aufgerufen:
