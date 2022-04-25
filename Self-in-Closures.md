@@ -2,9 +2,9 @@
 
 ## Themen
 
-* Retain Cycle
+* *Retain Cycle*
 
-* `weak`, `unowned`, Capture List
+* `weak`, `unowned`, *Capture List*
 
 * `deinit`
 
