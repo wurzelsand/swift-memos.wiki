@@ -58,6 +58,8 @@ MyNotification received.
 
 ### Anmerkungen
 
+* Mir scheint, dass das *NotificationCenter* für jeden der vielen *Notifications* einen eigenen *Publisher* als Ausgang benötigt, um an diesen ein *Sink* "befestigen" zu können.
+
 * `subscription.cancel()` wird auch automatisch aufgerufen, wenn `subscription` freigegeben (*deallocate*) wird.
 
 ## Aufgabe 3: Publisher und assign
