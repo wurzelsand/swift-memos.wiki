@@ -24,7 +24,7 @@ Implementiere `StringSubscriber` so, dass das Programm Folgendes ausgibt:
 
 * Benachrichtigung, wenn ein Publisher eine Subscription angefordert hat.
 
-* Benachrichtigung und Inhalt wenn ein String empfangen wird ("A", "B", ...).
+* Benachrichtigung und Inhalt, wenn ein String empfangen wird ("A", "B", ...).
 
 * Benachrichtigung, nachdem ein Publisher seinen letzten Wert übertragen hat.
 
