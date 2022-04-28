@@ -5,6 +5,7 @@
 * `Error` ableiten
 * *Subscriptions* speichern
 * `PassthroughSubject` und `CurrentValueSubject`
+* `AnyPublisher`
 
 ## Aufgabe 1: `PassthroughSubject`
 
