@@ -1,5 +1,11 @@
 # Subjects
 
+## Themen
+
+* `Error` ableiten
+* *Subscriptions* speichern
+* `PassthroughSubject`
+
 ## Aufgabe 1: `PassthroughSubject`
 
 Erstelle ein `PassthroughSubject`, verschicke darüber die Strings "Hello" und "World" und fange sie über eine *Subscription* auf. Beende die *Subscription* mit dem Senden eines Fehlers vom Typ `MyError`:
