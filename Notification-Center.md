@@ -104,7 +104,7 @@ MyNotification
 
 ## Aufgabe 4: Publish, assign und erneut veröffentlichen
 
-Ändere die Variable `notification` so um, dass sie mit Hilfe von `assign` und der Schreibweise `$notification` zu einem *Publisher* wird.
+Ändere die Eigenschaft `notification` so um, dass sie mit Hilfe von `assign` und der Schreibweise `$notification` zu einem *Publisher* wird.
 
 ### Ausführung
 
