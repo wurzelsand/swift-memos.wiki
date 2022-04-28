@@ -4,7 +4,7 @@
 
 * `Error` ableiten
 * *Subscriptions* speichern
-* `PassthroughSubject`
+* `PassthroughSubject` und `CurrentValueSubject`
 
 ## Aufgabe 1: `PassthroughSubject`
 
