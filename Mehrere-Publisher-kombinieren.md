@@ -9,7 +9,7 @@ let publisher1 = (1...3).publisher
 let publisher2 = (4...6).publisher
 ```
 
-`publisher2` soll hinter `publisher1` angehängt werden. Anschließend hänge ich noch die Werte 1, 2 und 3 an.
+`publisher2` soll hinter `publisher1` angehängt werden. Anschließend hänge ich noch die Werte 7, 8 und 9 an.
 
 ### Ausführung
 
