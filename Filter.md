@@ -8,7 +8,13 @@ Gegeben ist ein Publisher, der eine Sequenz aus tausend Zahlen sendet:
 (1...1000).publisher
 ```
 
-Im Hintergrund soll eine Schleife nach tausend Durchläufen den Publisher dazu bringen, seine aktuelle Zahl auszugeben.
+Im Hintergrund soll eine Schleife tausend Mal nichts tun:
+
+```swift
+(1...1000).forEach { _ in }
+```
+
+Nach dieser Verzögerung soll der Hintergrundprozess den Publisher dazu bringen, seine aktuelle Zahl auszugeben.
 
 ### Ausführung
 
