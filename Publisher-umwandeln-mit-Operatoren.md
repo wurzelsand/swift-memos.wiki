@@ -1,5 +1,16 @@
 # Publisher umwandeln mit Operatoren
 
+## Themen
+
+* `collect()`
+* `map()`
+* `flatMap()`
+* `tryMap()`
+* `scan()`
+* `Just`-Publisher
+* `if case let`
+* `throws`
+
 ## Aufgabe 1: Collect
 
 Schicke aus einer Schleife die Zahlen von 0 bis 9 über ein `PassthroughSubject` an ein *Sink* und gebe sie als Array aus.
