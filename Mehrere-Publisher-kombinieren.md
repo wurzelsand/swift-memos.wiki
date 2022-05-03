@@ -1,5 +1,13 @@
 # Mehrere Publisher kombinieren
 
+## Themen
+
+* `append`, `prepend`
+* `merge`
+* `combineLatest`
+* `zip`
+* `switchToLatest`
+
 ## Aufgabe 1: Werte oder Publisher hinzufügen
 
 Ich habe zwei Publisher:
