@@ -24,7 +24,7 @@ let future = Future<String, Never> { promise in
 print("Go")
 var subscriptions = [AnyCancellable]()
 future
-    .sink(receiveCompletion: { print("completion:", $0) }, receiveValue: { print($0) })
+    .sink(receiveCompletion: { print("completion:", $0) }, receiveValue: { print("First:", $0) })
     .store(in: &subscriptions)
 future
     .sink { print("Second:", $0) }
@@ -38,7 +38,7 @@ Ausgabe:
 Start closure
 Go
 Second: Hello World
-Hello World
+First: Hello World
 completion: finished
 Program ended with exit code: 0
 ```
