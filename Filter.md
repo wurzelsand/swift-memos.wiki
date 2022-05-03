@@ -1,6 +1,10 @@
 # Filter
 
-## Aufgabe:
+## Themen
+
+* `drop(untilOutputFrom:)`, `filter`, ...
+
+## Aufgabe
 
 Gegeben ist ein Publisher, der eine Sequenz aus tausend Zahlen sendet:
 
