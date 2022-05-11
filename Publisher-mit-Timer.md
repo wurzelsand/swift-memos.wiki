@@ -188,7 +188,7 @@ Program ended with exit code: 0
 
 1. `overtime`: `.finished` darf nicht sofort nach dem letzten Element gesendet werden, damit `.debounce` noch die Möglichkeit hat, die Pause abzuwarten.
 
-2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Daher muss die Zeile `subject.feed(with: letters)` so weit am Ende stehen, dass die beiden Subscriptions keine Datensendungen verpassen können.
+2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Daher muss die Zeile `subject.feed(with: letters)` so weit am Ende stehen, dass die beiden Subscriptions keine Datensendungen verpassen können. **TODO:** Auch ohne `share` muss ich darauf achten.
 
 * Der Begriff Entprellen (debounce) kommt aus dem Bereich der Elektrotechnik. Es steht für das Verfahren, den Effekt des Prellens elektromechanischer Schalter zu verhindern. Beim Prellen kann ein elastisches Zurückprallen der Federung einer Taste einen Störeffekt verursachen.
 
