@@ -201,6 +201,55 @@ Program ended with exit code: 0
             }
     ...
     ```
+    
+    Besser wäre es aber die Zeile mit `subject.feed(with: letters)` einfach ans Ende zu setzen:
+
+    ```swift
+    import Foundation
+    import Combine
+
+    var subscriptions = Set<AnyCancellable>()
+
+    let letters: [(TimeInterval, String)] =
+        [(0, "H"), (0.2, "e"), (0.2, "l"), (1.5, "l"), (0.2, "o")]
+
+    extension Subject where Output == String {
+        func feed(with data: [(TimeInterval, String)], overtime: TimeInterval = 2) {
+            guard let entry = data.first else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + overtime) { // #1
+                    self.send(completion: .finished)
+                }
+                return
+            }
+            let remaining = Array(data.dropFirst())
+            DispatchQueue.global().asyncAfter(deadline: .now() + entry.0) {
+                self.send(entry.1)
+                self.feed(with: remaining, overtime: overtime)
+            }
+        }
+    }
+
+    let subject = PassthroughSubject<String, Never>()
+    let scan = subject
+        .scan("", +)
+        .share() // #2
+
+    scan
+        .sink {
+            print("immediately:", $0)
+        }
+        .store(in: &subscriptions)
+
+    scan
+        .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
+        .sink(receiveCompletion: { print("completed:", $0) },
+              receiveValue: { print("debounced:", $0) })
+        .store(in: &subscriptions)
+
+    subject.feed(with: letters)
+
+    RunLoop.main.run(until: Date(timeIntervalSinceNow: 5))
+    ```
 
 * Der Begriff Entprellen (debounce) kommt von dem Effekt des Prellens elektromechanischer Schalter, bei der ein elastisches Zurückprallen der Federung einer Taste einen Störeffekt verursacht.
 
