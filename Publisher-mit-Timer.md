@@ -190,7 +190,7 @@ Program ended with exit code: 0
 
 2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Daher muss die Zeile `subject.feed(with: letters)` so weit am Ende stehen, dass die beiden Subscriptions keine Datensendungen verpassen können.
 
-* Der Begriff Entprellen (debounce) kommt von dem Effekt des Prellens elektromechanischer Schalter, bei der ein elastisches Zurückprallen der Federung einer Taste einen Störeffekt verursacht.
+* Der Begriff Entprellen (debounce) kommt aus dem Bereich der Elektrotechnik. Es steht für das Verfahren, den Effekt des Prellens elektromechanischer Schalter zu verhindern. Beim Prellen kann ein elastisches Zurückprallen der Federung einer Taste einen Störeffekt verursachen.
 
 ## Aufgabe 4: throttle
 
@@ -283,7 +283,6 @@ enum MyError: Error {
 }
 
 let subject = PassthroughSubject<String, MyError>()
-subject.feed(with: letters)
 
 let timedOut = subject.timeout(.seconds(1), scheduler: DispatchQueue.main, customError: { .timeout }) // #1
 
@@ -292,6 +291,7 @@ timedOut
           receiveValue: { print($0) })
     .store(in: &subscriptions)
 
+subject.feed(with: letters)
 
 RunLoop.main.run(until: Date(timeIntervalSinceNow: 5))
 ```
