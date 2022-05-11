@@ -105,13 +105,13 @@ Dazu erweitere ich die Klasse `Subject`:
 extension Subject where Output == String {
     func feed(with data: [(TimeInterval, String)], overtime: TimeInterval = 2) {
         guard let entry = data.first else {
-            DispatchQueue.main.asyncAfter(deadline: .now() + overtime) { // #1
+            DispatchQueue.global().asyncAfter(deadline: .now() + overtime) { // #1
                 self.send(completion: .finished)
             }
             return
         }
         let remaining = Array(data.dropFirst())
-        DispatchQueue.main.asyncAfter(deadline: .now() + entry.0) {
+        DispatchQueue.global().asyncAfter(deadline: .now() + entry.0) {
             self.send(entry.1)
             self.feed(with: remaining, overtime: overtime)
         }
@@ -124,87 +124,6 @@ Erstelle nun zwei Subscriptions: Eine, die die gesammelten Buchstaben sofort nac
 ### Ausführung
 
 ```swift
-import Foundation
-import Combine
-
-var subscriptions = Set<AnyCancellable>()
-
-let letters: [(TimeInterval, String)] =
-    [(0, "H"), (0.2, "e"), (0.2, "l"), (1.5, "l"), (0.2, "o")]
-
-extension Subject where Output == String {
-    func feed(with data: [(TimeInterval, String)], overtime: TimeInterval = 2) {
-        guard let entry = data.first else {
-            DispatchQueue.main.asyncAfter(deadline: .now() + overtime) { // #1
-                self.send(completion: .finished)
-            }
-            return
-        }
-        let remaining = Array(data.dropFirst())
-        DispatchQueue.main.asyncAfter(deadline: .now() + entry.0) {
-            self.send(entry.1)
-            self.feed(with: remaining, overtime: overtime)
-        }
-    }
-}
-
-let subject = PassthroughSubject<String, Never>()
-subject.feed(with: letters)
-let scan = subject
-    .scan("", +)
-    .share() // #2
-
-scan
-    .sink {
-        print("immediately:", $0)
-    }
-    .store(in: &subscriptions)
-
-scan
-    .debounce(for: .seconds(1), scheduler: DispatchQueue.main)
-    .sink(receiveCompletion: { print("completed:", $0) },
-          receiveValue: { print("debounced:", $0) })
-    .store(in: &subscriptions)
-
-RunLoop.main.run(until: Date(timeIntervalSinceNow: 5))
-```
-
-Ausgabe:
-
-```
-immediately: H
-immediately: He
-immediately: Hel
-debounced: Hel
-immediately: Hell
-immediately: Hello
-debounced: Hello
-completed: finished
-Program ended with exit code: 0
-```
-
-### Anmerkungen:
-
-1. `overtime`: `.finished` darf nicht sofort nach dem letzten Element gesendet werden, damit `.debounce` noch die Möglichkeit hat, die Pause abzuwarten.
-
-2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Das Subject sollte eigentlich in meinem Beispiel bereits nach 0 Sekunden den Buchstaben "H" senden. Daher hätte ich erwartet, dass die beiden Subscriptions zu spät erzeugt werden. Da hier jedoch alle Befehle an denselben Thread - nämlich den Hauptthread - gesendet werden, kann es durchaus sein, dass die Subscriptions rechtzeitig erzeugt werden. Insbesondere wenn ich das Senden der Elemente aus dem Subject in einen anderen Thread verschiebe, sollte ich lieber darauf achten, dass der erste Buchstabe mit Verzögerung gesendet wird, hier nach 0,1 Sekunden:
-
-    ```swift
-    let letters: [(TimeInterval, String)] =
-        [(0.1, "H"), (0.2, "e"), (0.2, "l"), (1.5, "l"), (0.2, "o")] # !
-
-    extension Subject where Output == String {
-        ...
-            DispatchQueue.global().asyncAfter(deadline: .now() + entry.0) { # !
-                self.send(entry.1)
-                self.feed(with: remaining, overtime: overtime)
-            }
-    ...
-    ```
-    
-    Besser wäre es aber die Zeile mit `subject.feed(with: letters)` einfach ans Ende zu setzen:
-
-    ```swift
     import Foundation
     import Combine
 
@@ -216,7 +135,7 @@ Program ended with exit code: 0
     extension Subject where Output == String {
         func feed(with data: [(TimeInterval, String)], overtime: TimeInterval = 2) {
             guard let entry = data.first else {
-                DispatchQueue.main.asyncAfter(deadline: .now() + overtime) { // #1
+                DispatchQueue.global().asyncAfter(deadline: .now() + overtime) { // #1
                     self.send(completion: .finished)
                 }
                 return
@@ -249,7 +168,27 @@ Program ended with exit code: 0
     subject.feed(with: letters)
 
     RunLoop.main.run(until: Date(timeIntervalSinceNow: 5))
-    ```
+```
+
+Ausgabe:
+
+```
+immediately: H
+immediately: He
+immediately: Hel
+debounced: Hel
+immediately: Hell
+immediately: Hello
+debounced: Hello
+completed: finished
+Program ended with exit code: 0
+```
+
+### Anmerkungen:
+
+1. `overtime`: `.finished` darf nicht sofort nach dem letzten Element gesendet werden, damit `.debounce` noch die Möglichkeit hat, die Pause abzuwarten.
+
+2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Daher muss die Zeile `subject.feed(with: letters)` so weit am Ende stehen, dass die beiden Subscriptions keine Datensendungen verpassen können.
 
 * Der Begriff Entprellen (debounce) kommt von dem Effekt des Prellens elektromechanischer Schalter, bei der ein elastisches Zurückprallen der Federung einer Taste einen Störeffekt verursacht.
 
