@@ -233,7 +233,6 @@ extension Subject where Output == String {
 }
 
 let subject = PassthroughSubject<String, Never>()
-subject.feed(with: letters)
 
 let throttled = subject
     .throttle(for: .seconds(1), scheduler: DispatchQueue.main, latest: true) // #1
@@ -244,6 +243,7 @@ throttled
     }
     .store(in: &subscriptions)
 
+subject.feed(with: letters)
 
 RunLoop.main.run(until: Date(timeIntervalSinceNow: 4))
 ```
