@@ -188,7 +188,56 @@ Program ended with exit code: 0
 
 1. `overtime`: `.finished` darf nicht sofort nach dem letzten Element gesendet werden, damit `.debounce` noch die Möglichkeit hat, die Pause abzuwarten.
 
-2. `share` benutze ich hier, damit nicht für jede Subscription ein neues Subject erstellt wird, sondern dass sich mehrere Subscriptions dasselbe Subject teilen. Aufpassen muss ich nur, dass die Subscriptions erzeugt werden, **bevor** das geteilte Subject Daten sendet. Daher muss die Zeile `subject.feed(with: letters)` so weit am Ende stehen, dass die beiden Subscriptions keine Datensendungen verpassen können. **TODO:** Auch ohne `share` muss ich darauf achten.
+2. `share` ist hier wahrscheinlich nicht notwendig. Der `share`-Operator sorgt nur dafür, dass der Publisher eine einzelne Subscription mehreren Subscribern per Referenz vergeben kann. Ein Beispiel, das den Unterschied zeigt zwischen einem Publisher mit und einem ohne `share`-Operator:
+
+    ```swift
+    import Foundation
+    import Combine
+
+    var subscriptions = Set<AnyCancellable>()
+
+    var count = 0
+
+    let publisher = Timer.publish(every: 1, on: .main, in: .common)
+        .autoconnect()
+        .map { _ -> Int in
+            count += 1
+            return count
+        }
+        //.share()
+
+    publisher
+        .sink { print("#1:", $0) }
+        .store(in: &subscriptions)
+
+    publisher
+        .sink { print("#2:", $0) }
+        .store(in: &subscriptions)
+
+    RunLoop.main.run(until: Date(timeIntervalSinceNow: 3))
+    ```
+
+    Ausgabe ohne `share`:
+
+    ```
+    #2: 1
+    #1: 2
+    #2: 3
+    #1: 4
+    #2: 5
+    #1: 6
+    ```
+
+    Ausgabe mit `share`:
+
+    ```
+    #2: 1
+    #1: 1
+    #2: 2
+    #1: 2
+    #2: 3
+    #1: 3
+    ```
 
 * Der Begriff Entprellen (debounce) kommt aus dem Bereich der Elektrotechnik. Es steht für das Verfahren, den Effekt des Prellens elektromechanischer Schalter zu verhindern. Beim Prellen kann ein elastisches Zurückprallen der Federung einer Taste einen Störeffekt verursachen.
 
