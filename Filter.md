@@ -97,11 +97,7 @@ Weitere Filter:
 
 * Nur ersten (/letzten) Wert der ein Kriterium erfüllt, durchlassen:  
     ```swift
-    first { }
-    ```
-    / 
-    ```swift
-    last { }
+    first { } // (last { })
     ```
 
 * Die ersten 42 Werte überspringen: `dropFirst(42)`
