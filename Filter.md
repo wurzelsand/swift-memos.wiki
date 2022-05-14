@@ -70,7 +70,7 @@ Weitere Filter:
     replaceNil(with:)
     ```
 
-* Jedesmal wenn nichts gesendet wird, einen Wert einfügen: 
+* Wenn nichts gesendet wurde (auch nicht `nil`!), dennoch einen Wert senden: 
     ```swift
     replaceEmpty(with:)
     ```
