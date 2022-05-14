@@ -86,3 +86,5 @@ Weitere Filter:
 * Nur die ersten 42 durchlassen, dann beenden: `prefix(42)`
 
 * Nur solange ein Kriterium erfüllt ist, Werte durchlassen und beenden: `prefix { }` 
+
+* Nur den größten (/kleinsten) Wert durchlassen. Dabei optional Closure benutzen in dem `$0` größer (/kleiner) `$1` wahr ergibt: `max { }` (/`min { }`)
