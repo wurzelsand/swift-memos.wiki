@@ -65,7 +65,10 @@ Weitere Filter:
 .prefix(untilOutputFrom: stop)
 ```
 
-* Jedes `nil` mit einem bestimmten Wert ersetzen: ```swift replaceNil(with:)```
+* Jedes `nil` mit einem bestimmten Wert ersetzen: 
+    ```swift
+    replaceNil(with:)
+    ```
 
 * Jedesmal wenn nichts gesendet wird, einen Wert einfügen: `replaceEmpty(with:)`
 
