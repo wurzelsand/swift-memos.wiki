@@ -100,24 +100,57 @@ Weitere Filter:
     first { } // (last { })
     ```
 
-* Die ersten 42 Werte überspringen: `dropFirst(42)`
+* Die ersten 42 Werte überspringen: 
+    ```swift
+    dropFirst(42)
+    ```
 
-* Alle Werte überspringen, solange ein Kriterium erfüllt ist: `drop { }`
+* Alle Werte überspringen, solange ein Kriterium erfüllt ist: 
+    ```swift
+    drop { }
+    ```
 
-* Nur die ersten 42 durchlassen, dann beenden: `prefix(42)`
+* Nur die ersten 42 durchlassen, dann beenden: 
+    ```swift
+    prefix(42)
+    ```
 
-* Nur solange ein Kriterium erfüllt ist, Werte durchlassen und beenden: `prefix { }` 
+* Nur solange ein Kriterium erfüllt ist, Werte durchlassen und beenden:  
+    ```swift
+    prefix { }
+    ``` 
 
-* Nur den größten (/kleinsten) Wert durchlassen. Dabei optional Closure benutzen in dem `$0` größer (/kleiner) `$1` wahr ergibt: `max { }` (/`min { }`)
+* Nur den größten (/kleinsten) Wert durchlassen. Dabei optional Closure benutzen in dem `$0` größer (/kleiner) `$1` wahr ergibt: 
+    ```swift
+    max { } // (min { })
+    ```
 
-* Nur den 2. Wert (Index = 1) durchlassen: `output(at: 1)`
+* Nur den 2. Wert (Index = 1) durchlassen: 
+    ```swift
+    output(at: 1)
+    ```
 
-* Nur den 2. bis zum 4. Wert durchlassen: `output(in: 1...3)`
+* Nur den 2. bis zum 4. Wert durchlassen: 
+    ```swift
+    output(in: 1...3)
+    ```
 
-* Nur die Anzahl der veröffentlichten Werte ausgeben: `count()`
+* Nur die Anzahl der veröffentlichten Werte ausgeben: 
+    ```swift
+    count()
+    ```
 
-* `true` wenn mindestens ein Wert größer ist als 42: `contains { $0 > 42 }`
+* `true` wenn mindestens ein Wert größer ist als 42: 
+    ```swift
+    contains { $0 > 42 }
+    ```
 
-* `true` wenn alle Werte größer als 42 sind: `allSatisfy { $0 > 42 }`
+* `true` wenn alle Werte größer als 42 sind: 
+    ```swift
+    allSatisfy { $0 > 42 }
+    ```
 
-* Alle Werte addieren: `reduce(0, +)`
+* Alle Werte addieren: 
+    ```swift
+    reduce(0, +)
+    ```
