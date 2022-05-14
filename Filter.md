@@ -88,3 +88,11 @@ Weitere Filter:
 * Nur solange ein Kriterium erfüllt ist, Werte durchlassen und beenden: `prefix { }` 
 
 * Nur den größten (/kleinsten) Wert durchlassen. Dabei optional Closure benutzen in dem `$0` größer (/kleiner) `$1` wahr ergibt: `max { }` (/`min { }`)
+
+* Nur den 2. Wert (Index = 1) durchlassen: `output(at: 1)`
+
+* Nur den 2. bis zum 4. Wert durchlassen: `output(in: 1...3)`
+
+* Nur die Anzahl der veröffentlichten Werte ausgeben: `count()`
+
+* `true` wenn mindestens ein Wert größer ist als 42: `contains { $0 > 42 }`
