@@ -70,17 +70,39 @@ Weitere Filter:
     replaceNil(with:)
     ```
 
-* Jedesmal wenn nichts gesendet wird, einen Wert einfügen: `replaceEmpty(with:)`
+* Jedesmal wenn nichts gesendet wird, einen Wert einfügen: 
+    ```swift
+    replaceEmpty(with:)
+    ```
 
-* Nur Werte durchlassen, die ein Kriterium erfüllen: `filter { }`
+* Nur Werte durchlassen, die ein Kriterium erfüllen:  
+    ```swift
+    filter { }
+    ```
 
-* Aufeinanderfolgende Wiederholungen entfernen: `removeDuplicates()`
+* Aufeinanderfolgende Wiederholungen entfernen:  
+    ```swift
+    removeDuplicates()
+    ```
 
-* Die Elemente eines Arrays umwandeln und `nil` aussortieren: `compactMap { }`
+* Die Elemente eines Arrays umwandeln und `nil` aussortieren:  
+    ```swift
+    compactMap { }
+    ```
 
-* Nur `completion` durchlassen: `ignoreOutput()`
+* Nur `completion` durchlassen:  
+    ```swift
+    ignoreOutput()
+    ```
 
-* Nur ersten (/letzten) Wert der ein Kriterium erfüllt, durchlassen: `first { }` (/`last { }`)
+* Nur ersten (/letzten) Wert der ein Kriterium erfüllt, durchlassen:  
+    ```swift
+    first { }
+    ```
+    / 
+    ```swift
+    last { }
+    ```
 
 * Die ersten 42 Werte überspringen: `dropFirst(42)`
 
