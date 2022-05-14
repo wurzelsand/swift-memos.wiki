@@ -96,3 +96,7 @@ Weitere Filter:
 * Nur die Anzahl der veröffentlichten Werte ausgeben: `count()`
 
 * `true` wenn mindestens ein Wert größer ist als 42: `contains { $0 > 42 }`
+
+* `true` wenn alle Werte größer als 42 sind: `allSatisfy { $0 > 42 }`
+
+* Alle Werte addieren: `reduce(0, +)`
